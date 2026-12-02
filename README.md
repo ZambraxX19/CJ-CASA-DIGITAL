@@ -118,7 +118,7 @@ si cambia un precio, hay que volver a sacarlos.
 - **Versión en el nombre:** todos terminan en `-v1`. `vercel.json` les pone caché de un año, así que **un archivo que
   cambia tiene que cambiar de nombre**: se sube `VERSION` en `herramientas/medios.py`, se vuelve a exportar y se cambia
   el nombre en el HTML. Si no, quien ya visitó el sitio sigue viendo el viejo.
-- **Portadas de los PDF:** si un PDF se vuelve a sacar, `python3 herramientas/medios.py portadas`.
+- **Portadas de los PDF:** si un PDF se vuelve a sacar, se sube `VERSION_PORTADAS` en `herramientas/medios.py`, se corre `python3 herramientas/medios.py portadas` y se cambia la versión en el nombre de las portadas en `portafolios/index.html`.
 - **Pantallas con la marca:** las fotos 04, 05 y 08 traen una pantalla lisa y encima se monta una captura real con
   `herramientas/montaje.py` (el inicio del sitio en el portátil y el celular de la 05, la portada del portafolio
   general en la tableta de la 08 y un cuadro del video "nieve" en la 04). **La captura de la 05 muestra precios:** si

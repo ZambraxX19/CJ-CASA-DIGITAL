@@ -20,6 +20,7 @@ from PIL import Image
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 VERSION = "v1"
+VERSION_PORTADAS = "v2"   # v2: portafolios versión 5 (diciembre de 2026)
 DIR_IMG, DIR_PORTADAS, DIR_VIDEO = RAIZ / "assets/img/sitio", RAIZ / "assets/img/portadas", RAIZ / "assets/video"
 
 # Calidad de partida y piso. Si un archivo pasa su tope, se baja de 5 en 5 hasta el piso.
@@ -89,7 +90,7 @@ def guardar(im, ruta, formato, tope_kb=None):
         if tope_kb is None or kb(ruta) <= tope_kb or calidad - 5 < piso: return calidad
         calidad -= 5
 
-def exportar(im, carpeta, nombre, anchos, jpeg_en=None):
+def exportar(im, carpeta, nombre, anchos, jpeg_en=None, version=None):
     carpeta.mkdir(parents=True, exist_ok=True)
     im = im.convert("RGB")
     for ancho in anchos:
@@ -97,7 +98,7 @@ def exportar(im, carpeta, nombre, anchos, jpeg_en=None):
         chica = im.resize((ancho, round(ancho * im.size[1] / im.size[0])), Image.LANCZOS)
         formatos = ["avif", "webp"] + (["jpg"] if (jpeg_en or JPEG_DE_RESPALDO).get(ancho) else [])
         for formato in formatos:
-            ruta = carpeta / f"{nombre}-{ancho}-{VERSION}.{formato}"
+            ruta = carpeta / f"{nombre}-{ancho}-{version or VERSION}.{formato}"
             tope = TOPES.get(ancho, {}).get(formato)
             calidad = guardar(chica, ruta, formato, tope)
             aviso = "  << PASA EL TOPE de %d KB" % tope if tope and kb(ruta) > tope else ""
@@ -117,7 +118,7 @@ def portadas():
         for pdf in PDFS:
             base = pathlib.Path(tmp) / pdf
             subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "110", "-png", "-singlefile", str(RAIZ / "portafolios" / f"{pdf}.pdf"), str(base)], check=True)
-            print(pdf); exportar(Image.open(f"{base}.png"), DIR_PORTADAS, pdf, ANCHOS_PORTADA)
+            print(pdf); exportar(Image.open(f"{base}.png"), DIR_PORTADAS, pdf, ANCHOS_PORTADA, version=VERSION_PORTADAS)
 
 def ffmpeg(*args): subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, args)], check=True)
 
