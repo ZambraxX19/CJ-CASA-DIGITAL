@@ -271,7 +271,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
   const enlaces = await page.locator('a[href*="wa.me"], a[href*="whatsapp"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   ok("Todos los enlaces a WhatsApp usan el 573009867822 (" + enlaces.length + " enlaces)", enlaces.length >= 5 && enlaces.every((h) => h.startsWith("https://wa.me/573009867822?text=")));
   igual("No hay formularios ni campos de texto", await page.locator('form, input[type="text"], input[type="email"], input[type="tel"], textarea, select').count(), 0);
-  igual("Partes de Planes y precios, en orden", (await page.locator("main > section, main > nav").evaluateAll((x) => x.map((e) => e.id))).join(" "), "cabecera pestanas planes arma-tu-plan incluye start-content preguntas cierre");
+  igual("Partes de Planes y precios, en orden", (await page.locator("main > section, main > nav").evaluateAll((x) => x.map((e) => e.id))).join(" "), "cabecera pestanas que-cambia version-honesta planes arma-tu-plan solo-o-completo video-ia incluye la-cuenta primeros-30-dias start-content preguntas cierre");
   igual("Tarjetas: solo contenidos", (await page.locator("[data-plan-solo]").allTextContents()).join(" "), "$1.600.000 $2.400.000 $3.000.000");
   igual("Tarjetas: plan completo", (await page.locator("[data-plan-completo]").allTextContents()).join(" "), "$2.500.000 $3.500.000 $4.250.000");
   igual("Start Content: precio desde CJ_PLAN y su mensaje", (await page.locator(".sc-precio").innerText()).replace(/\s+/g, " ").trim() + " · " + decodeURIComponent((await page.locator("#start-content a[data-wa]").getAttribute("href")).split("text=")[1]), "$1.200.000, pago único · Hola, CJ. Quiero empezar con Start Content.");
@@ -279,7 +279,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
   const html = await page.evaluate(() => document.documentElement.outerHTML);
   const restos = [/growth/i, /luces b[áa]sicas/i, /desde \$1\.000\.000/i, /clon/i, /avatar/i, /asistente de whatsapp/i, /diagn[óo]stico de procesos/i, /responder por whatsapp/i, /\$1\.500\.000/, /estrategia completa/i, /luces PRO para/i, /305\s?200\s?7745/, /\$600\.000 al mes/, /gesti[óo]n de pauta/i, /estrategia b[áa]sica/i].filter((re) => re.test(html)).map(String);
   igual("Sin restos de la oferta anterior en el HTML", restos.join(" "), "");
-  igual("Preguntas, en orden", (await page.locator(".faq-b").allInnerTexts()).map((t) => t.trim()).join(" | "), "¿Tengo que salir yo en los videos? | ¿Qué es el plan completo? | ¿Cuánto tiempo me quita al mes? | ¿Ustedes publican y responden los mensajes? | ¿Necesito pagar pauta? | ¿Qué pasa si quiero más contenido? | ¿Qué garantizan? | ¿Cómo empezamos?");
+  igual("Preguntas, en orden", (await page.locator(".faq-b").allInnerTexts()).map((t) => t.trim()).join(" | "), "¿Qué es el Método Un Día? | Si no garantizan ventas, ¿qué gano? | ¿Y si prefiero hacerlo yo? | ¿Tengo que salir yo en los videos? | ¿Qué es el plan completo? | ¿Cuánto tiempo me quita al mes? | ¿Ustedes publican y responden los mensajes? | ¿Necesito pagar pauta? | ¿Qué pasa si quiero más contenido? | ¿Qué garantizan? | ¿Cómo empezamos?");
 
   await page.locator("#planes").scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
   await page.locator('[data-elegir="p12"][data-modo="completo"]').click(); await page.waitForTimeout(1500); r = await leer(page);
@@ -431,7 +431,10 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
   page = await abrir(ctx);
   const texto = (await page.evaluate(() => document.body.innerText + " " + document.head.innerText + " " + [...document.querySelectorAll("meta[content]")].map((m) => m.content).join(" "))).replace(/\s+/g, " ");
   const prohibido = [/cupo/i, /hollywood/i, /descuento/i, /testimoni/i, /caso de éxito/i, /triplic/i, /USD/, /clientes (felices|satisfechos|atendidos)/i, /años de experiencia/i, /indistinguible/i, /viral/i, /últim[oa]s/i, /oferta/i, /\d+ ?%/, /garantizamos (ventas|resultados|seguidores)/i, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u];
-  igual("Nada de lo prohibido en el texto de la página", prohibido.filter((re) => re.test(texto)).map(String).join(" "), "");
+  // Único porcentaje permitido: el dato de mercado del copy aprobado el 2/12/2026 ("el 47 % de los colombianos…"), y solo con su fuente a la vista.
+  const sinElDato = texto.replace(/el 47 % de los colombianos descubre productos nuevos/g, "");
+  igual("Nada de lo prohibido en el texto de la página", prohibido.filter((re) => re.test(sinElDato)).map(String).join(" "), "");
+  ok("El único porcentaje de la página es el dato de mercado aprobado, y lleva su fuente", (texto.match(/\d+ ?%/g) || []).every((x) => x === "47 %") && /EY, Future Consumer Index 2025, Colombia\./.test(texto), (texto.match(/\d+ ?%/g) || []).join(" "));
   await page.close();
 
   await navegador.close(); servidor.close();

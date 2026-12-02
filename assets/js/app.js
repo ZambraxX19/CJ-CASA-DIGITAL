@@ -438,6 +438,16 @@ const CJ_PLAN = {
       });
     });
 
+    // "Quiero el plan completo" fuera del cotizador (en "Solo contenidos o plan completo"): hace lo mismo que el botón del cotizador y baja hasta él
+    todos("[data-completar]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        completar(); cambio();
+        var destino = $("arma-tu-plan"), titulo = $("cot-tit");
+        if (destino) destino.scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth", block: "start" });
+        if (titulo) titulo.focus({ preventScroll: true });
+      });
+    });
+
     // Cada clic a WhatsApp
     d.addEventListener("click", function (ev) {
       var a = ev.target.closest ? ev.target.closest('a[href^="https://wa.me/"]') : null;
@@ -606,10 +616,46 @@ const CJ_PLAN = {
       v.addEventListener("play", function () {
         if (boton) boton.hidden = true;
         v.controls = true;
+        var figura = v.closest ? v.closest(".vid") : null;
+        if (figura) figura.classList.add("sonando");   // la etiqueta deja de tapar el video
         lista.forEach(function (otro) { if (otro !== v && !otro.paused) otro.pause(); });
         if (!medido) { medido = true; evento("VideoReproducido", { content_name: v.getAttribute("data-video") }, true); }
       });
     });
+  }
+
+  /* ---------- Video de la primera pantalla ----------
+     Vertical, mudo y en bucle. Al cargar la página solo se pide su carátula: el video se pide cuando la página terminó
+     de cargar, para no frenar la primera pintura. No arranca solo si la persona pidió menos movimiento o ahorro de datos.
+     Tiene botón de pausa (se mueve solo por más de 5 segundos) y se detiene cuando sale de la pantalla.
+     Sin JavaScript quedan la carátula y los controles del navegador. No se mide como VideoReproducido: nadie lo oprimió. */
+  function bucle() {
+    var v = $("hero-video"), b = $("hero-pausa");
+    if (!v || !b) return;
+    var red = navigator.connection || {};
+    var quiere = !sinMovimiento && !red.saveData;   // si la persona lo pausa, no vuelve a arrancar solo
+    var lista = false, aLaVista = true;
+    v.controls = false; v.muted = true; b.hidden = false;
+    function tocar() { var promesa = v.play(); if (promesa && promesa.catch) promesa.catch(function () {}); }
+    function rotulo() {
+      var anda = !v.paused;
+      b.classList.toggle("anda", anda);
+      b.setAttribute("aria-label", anda ? "Pausar el video" : "Reproducir el video");
+    }
+    v.addEventListener("play", rotulo); v.addEventListener("pause", rotulo);
+    b.addEventListener("click", function () {
+      if (v.paused) { quiere = true; tocar(); } else { quiere = false; v.pause(); }
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entradas) {
+        aLaVista = entradas[0].isIntersecting;
+        if (!aLaVista) { if (!v.paused) v.pause(); }
+        else if (quiere && lista) tocar();
+      }, { threshold: 0.25 }).observe(v);
+    }
+    function empezar() { lista = true; if (quiere && aLaVista) tocar(); }
+    if (d.readyState === "complete") empezar(); else window.addEventListener("load", empezar);
+    rotulo();
   }
 
   /* ---------- Preguntas ---------- */
@@ -698,7 +744,7 @@ const CJ_PLAN = {
     try {
       rotulos();
       if (deLaDireccion()) cambio(); else pintar();   // llegar con una cantidad o con Speak ya es armar el plan
-      eventos(); preguntas(); calendario(); videos();
+      eventos(); preguntas(); calendario(); videos(); bucle();
     }
     finally { menu(); pestanas(); movimiento(); anclaExacta(); }
   }

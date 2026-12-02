@@ -7,11 +7,11 @@ en la rama `main`.
 
 | Dirección | Archivo | Qué tiene |
 |---|---|---|
-| `/` | `index.html` | Titular con precio, calendario que se puede tocar, los cinco atajos "¿Qué buscas?", cómo funciona en tres pasos y los videos con IA (`/#videos-ia`) |
-| `/planes/` | `planes/index.html` | Los tres planes, **Arma tu plan** (el cotizador), qué incluye, Start Content y las preguntas |
-| `/como-funciona/` | `como-funciona/index.html` | Por qué sales tú, el proceso del mes en siete pasos y la garantía |
+| `/` | `index.html` | Primera pantalla con el titular, el video vertical de muestra (mudo, en bucle, con pausa) y los botones → qué cambia en tu marca (hoy → con nosotros) → **Método Un Día** (cinco pasos, el reel "Un día de grabación" y el calendario que se puede tocar) → los cinco atajos "¿Qué buscas?" → los videos (`/#videos-ia`) → la garantía y el reel de por qué no dejarlo para después |
+| `/planes/` | `planes/index.html` | Título de logro → qué cambia con cada plan, sin precio (`#que-cambia`) → la versión honesta, el método en una franja y la garantía (`#version-honesta`) → los tres planes con precio (`#planes`) → **Arma tu plan** (el cotizador, `#arma-tu-plan`) → solo contenidos o plan completo (`#solo-o-completo`) → video con IA, con los tres cortos (`#video-ia`) → qué incluye (`#incluye`) → la cuenta de hacerlo tú mismo (`#la-cuenta`) → tus primeros 30 días (`#primeros-30-dias`) → Start Content (`#start-content`) → las preguntas (`#preguntas`) |
+| `/como-funciona/` | `como-funciona/index.html` | El reel del método en la cabecera, las frases del cliente, la versión honesta (con "La gente le cree a una persona"), el Método Un Día en cinco pasos (`#proceso`), el ritmo del mes (tú / nosotros) y la garantía (`#garantia`) |
 | `/otros-servicios/` | `otros-servicios/index.html` | IA para tu negocio (página web, automatización, capacitación, portafolio y presentaciones) y Speak |
-| `/portafolios/` | `portafolios/index.html` | Los cinco PDF, cada uno con su resumen. Los PDF están en esa misma carpeta y no cambian de dirección |
+| `/portafolios/` | `portafolios/index.html` | Los cinco PDF, cada uno con su línea de logro. Los PDF están en esa misma carpeta y no cambian de dirección |
 | (lo que no exista) | `404.html` | Página de "no existe", con el mismo menú |
 
 Además: `sitemap.xml` y `robots.txt` (si se agrega una página, se agrega al `sitemap.xml`), `assets/css/estilos.css`
@@ -38,6 +38,19 @@ una se deja `aria-current="page"` en el enlace de esa página (una vez en el men
 ninguno). `node pruebas/sitio.test.js` avisa si un bloque quedó distinto en alguna página.
 
 La cabecera trae también los íconos (el `<svg class="oculto">`): un ícono nuevo se agrega ahí.
+
+## Textos que se repiten en varias páginas
+
+No hay paso de compilación, así que estos bloques están copiados a mano. Si cambia uno, se cambia en todas partes
+(`node pruebas/sitio.test.js` avisa si los pasos o el ritmo del mes dejan de decir lo mismo):
+
+- **Los cinco pasos del Método Un Día:** en el inicio (`#metodo`) y en `/planes/` (`#version-honesta`), con los mismos
+  textos. En `/como-funciona/` (`#proceso`) va la versión larga de cada paso.
+- **El ritmo del mes (tú / nosotros):** en `/planes/` (`#primeros-30-dias`) y en `/como-funciona/` (`#ritmo-del-mes`).
+- **Los tres cortos con IA:** en el inicio (`#videos-ia`) y en `/planes/` (`#video-ia`).
+- **El reel "Un día de grabación":** en el inicio (`#metodo`) y en la cabecera de `/como-funciona/`.
+- **El dato del 47 %** va siempre con su fuente al lado ("EY, Future Consumer Index 2025, Colombia."): inicio, `/planes/`
+  y `/como-funciona/`. Es el único porcentaje del sitio; `node pruebas/cotizador.test.js` falla si aparece otro.
 
 Lo fijo de abajo en celular no es parte de esos bloques: `/planes/` lleva la barra del plan armado (`.plan-barra`) y
 las demás el botón de WhatsApp (`.wa-flota`). Nunca los dos en la misma página.
@@ -70,6 +83,8 @@ si cambia un precio, hay que volver a sacarlos.
 
 ## Cómo se pasan cosas de una página a otra
 
+- **"Quiero el plan completo" junto a la tabla de `/planes/`** (`data-completar`): hace lo mismo que el botón del
+  cotizador (suma al plan que la persona tenga armado la estrategia, una red y la pauta básica) y baja hasta él.
 - **Del calendario del inicio al cotizador:** "Armar este plan" es un enlace a `/planes/?contenidos=10#arma-tu-plan`.
   El cotizador lee `contenidos` (de 8 a 15) al cargar.
 - **De Speak al cotizador:** "Sumarlo a mi plan" va a `/planes/?speak=pro#arma-tu-plan` (o `speak=promax`).
@@ -82,9 +97,21 @@ si cambia un precio, hay que volver a sacarlos.
 ## Imágenes y videos
 
 - **Dónde están:** `assets/img/sitio/` (las fotos de las páginas, las cinco imágenes 3D de las tarjetas del inicio y el
-  cuadro de espera de cada video), `assets/img/portadas/` (la página 1 de cada PDF) y `assets/video/` (los tres videos,
-  cada uno en WebM con AV1 y en MP4 con H.264, a 720p).
-- **Cómo se sacan:** con `herramientas/medios.py`, que no se publica. Recorta a la proporción de cada hueco y exporta
+  cuadro de espera de cada video), `assets/img/portadas/` (la página 1 de cada PDF) y `assets/video/` (los videos, cada
+  uno en WebM con AV1 y en MP4 con H.264).
+
+  | Video | Archivos | Formato | Dónde se ve | Etiqueta |
+  |---|---|---|---|---|
+  | Bucle de la primera pantalla | `cj-hero-bucle-540v-v1` | 9:16, 540 × 960, sin sonido, 18,75 s | Inicio, primera pantalla | Así puede verse tu marca · Hecho con IA |
+  | Hero, con sonido | `cj-hero-720v-v1` | 9:16, 720 × 1280 | Inicio, `#videos-ia` | Así puede verse tu marca · Hecho con IA |
+  | Reel "Un día de grabación" | `cj-undia-720v-v1` | 9:16, 720 × 1280 | Inicio, `#metodo`, y cabecera de `/como-funciona/` | Así trabajamos |
+  | Reel de por qué no dejarlo para después | `cj-fomo-720v-v1` | 9:16, 720 × 1280 | Inicio, `#garantia` | Por qué no dejarlo para después |
+  | Nieve, acantilado y búnker | `cj-<nombre>-720-v1` | 16:9, 1280 × 720 | Inicio, `#videos-ia`, y `/planes/`, `#video-ia` | Video con IA |
+
+  Las carátulas de los verticales son `video-<nombre>-540v-v1.webp` (el `.jpg` queda de respaldo, sin usar) y las de los
+  horizontales, `video-<nombre>-960-v1.webp`.
+- **Cómo se sacan:** con `herramientas/medios.py`, que no se publica (`videos` para los horizontales y `verticales`
+  para los 9:16 y el bucle; los ajustes de cada uno están en las tablas `VIDEOS` y `VIDEOS_VERTICALES`). Recorta a la proporción de cada hueco y exporta
   AVIF, WebP y un JPEG de respaldo en 480, 800 y 1.200 px (portadas: 220, 400 y 640), cuidando el tope de peso de cada
   archivo. `python3 herramientas/medios.py --help` dice cómo. Las fuentes grandes (PNG de 2k, videos en 4K) no van en
   el repo.
@@ -95,12 +122,21 @@ si cambia un precio, hay que volver a sacarlos.
 - **Pantallas con la marca:** las fotos 04, 05 y 08 traen una pantalla lisa y encima se monta una captura real con
   `herramientas/montaje.py` (el inicio del sitio en el portátil y el celular de la 05, la portada del portafolio
   general en la tableta de la 08 y un cuadro del video "nieve" en la 04). **La captura de la 05 muestra precios:** si
-  cambia el precio "desde" o el titular del inicio, se rehace ese montaje. Igual la 08 si cambia la portada del PDF.
+  cambia el precio "desde" o el titular del inicio, se rehace ese montaje. **Está pendiente rehacerlo:** en diciembre de
+  2026 cambió la primera pantalla del inicio y la foto 05 sigue mostrando la anterior. Igual la 08 si cambia la portada del PDF.
 - **En el HTML:** cada imagen va en `<picture>` con su `srcset` y su `sizes`, y el `<img>` lleva `width`, `height` y
   `alt`. Dentro de un enlace (las tarjetas del inicio) el `alt` va vacío; en las demás describe lo que se ve. Ningún
   texto va encima de una foto. La imagen de la cabecera de `/planes/` solo existe desde 1000 px de ancho.
-- **Videos:** `preload="none"`: lo único que se descarga al cargar es el cuadro de espera. El video se pide cuando la
-  persona oprime reproducir. Sin JavaScript funcionan con los controles del navegador. El de "búnker" está cortado en
+- **Videos con sonido** (`video[data-video]`): `preload="none"`: lo único que se descarga al cargar es el cuadro de
+  espera. El video se pide cuando la persona oprime reproducir, y al reproducir uno se pausan los demás. Cada uno lleva
+  su etiqueta (`.vid-etq`) sobre el cuadro de espera. Los verticales y los horizontales van en filas separadas; en
+  celular los tres horizontales son una tira que se desliza. Sin JavaScript funcionan con los controles del navegador.
+- **Video de la primera pantalla** (`#hero-video`, en `app.js` "Video de la primera pantalla"): es el único que se
+  reproduce solo. Va mudo y en bucle, con botón de pausa. Al cargar solo se pide su carátula (va precargada en el
+  `<head>`); el video se pide cuando la página terminó de cargar. No arranca si la persona pidió menos movimiento o
+  ahorro de datos, se detiene al salir de la pantalla y, si la persona lo pausa, no vuelve a arrancar solo. No se mide.
+- **Ojo con el contenido de los reels:** el de "Un día de grabación" termina con "Escríbenos la palabra CJ y te
+  contactamos" (se hizo para pauta) y el otro trae cifras con su fuente dentro del video. El de "búnker" está cortado en
   el segundo 22,9, antes de un llamado que solo aplica en TikTok. La primera reproducción de cada uno queda medida como
   `VideoReproducido`.
 - En el pie de todas las páginas dice que las imágenes y los videos están hechos con IA.
@@ -124,9 +160,11 @@ se pone su ruta en la variable `PLAYWRIGHT`. Levantan solas un servidor local de
 ```
 node pruebas/cotizador.test.js   # el cotizador de /planes/ y el calendario del inicio: precios, estados, mensajes
 node pruebas/sitio.test.js       # menú y pie idénticos, enlaces y anclas, direcciones viejas, referencia de campaña,
-                                 # hamburguesa con teclado, sin JavaScript, desbordes de 320 a 1920 px, contraste, PDF
+                                 # hamburguesa con teclado, sin JavaScript, desbordes de 320 a 1920 px, contraste, PDF,
+                                 # y los textos de cada bloque (método, hoy → con nosotros, quién hace qué, la cuenta, ritmo del mes)
 node pruebas/medios.test.js      # imágenes y videos: huecos con alt y medidas, formatos, pesos por página y por archivo,
-                                 # que el video no se pida antes de reproducir y que reproduzca, sin JavaScript, LCP y CLS
+                                 # la primera pantalla (video, titular y botones), el bucle (carátula primero, pausa, menos
+                                 # movimiento), que los demás videos no se pidan antes de reproducir, uno a la vez, sin JavaScript, LCP y CLS
 node pruebas/capturas.js salida/ # capturas de cada página en celular y escritorio, y cuánto mide y pesa cada una
 node pruebas/apoyo.js 4173       # solo el servidor, para ver el sitio en http://127.0.0.1:4173/
 ```
@@ -137,4 +175,6 @@ En el pie hay un comentario `PENDIENTE` donde van la razón social, el NIT, la p
 términos. No hay página "Nosotros": queda reservada para cuando haya contenido.
 
 El MP4 de los videos (lo que usan Safari y el iPhone) no se puede probar aquí: el navegador de las pruebas solo reproduce
-el WebM. Hay que mirarlo una vez en un iPhone.
+el WebM. Hay que mirarlo una vez en un iPhone: que el video de la primera pantalla arranque solo y sin sonido, que el
+botón lo pause, y que los demás reproduzcan al oprimirlos. Con el modo de bajo consumo del iPhone el video de la primera
+pantalla no arranca solo: queda la carátula con el botón de reproducir.
