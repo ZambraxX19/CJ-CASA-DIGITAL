@@ -279,7 +279,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
   const html = await page.evaluate(() => document.documentElement.outerHTML);
   const restos = [/growth/i, /luces b[áa]sicas/i, /desde \$1\.000\.000/i, /clon/i, /avatar/i, /asistente de whatsapp/i, /diagn[óo]stico de procesos/i, /responder por whatsapp/i, /\$1\.500\.000/, /estrategia completa/i, /luces PRO para/i, /305\s?200\s?7745/, /\$600\.000 al mes/, /gesti[óo]n de pauta/i, /estrategia b[áa]sica/i].filter((re) => re.test(html)).map(String);
   igual("Sin restos de la oferta anterior en el HTML", restos.join(" "), "");
-  igual("Preguntas, en orden", (await page.locator(".faq-b").allInnerTexts()).map((t) => t.trim()).join(" | "), "¿Qué es el Método Un Día? | Si no garantizan ventas, ¿qué gano? | ¿Y si prefiero hacerlo yo? | ¿Tengo que salir yo en los videos? | ¿Qué es el plan completo? | ¿Cuánto tiempo me quita al mes? | ¿Ustedes publican y responden los mensajes? | ¿Necesito pagar pauta? | ¿Qué pasa si quiero más contenido? | ¿Qué garantizan? | ¿Cómo empezamos?");
+  igual("Preguntas, en orden", (await page.locator(".faq-b").allInnerTexts()).map((t) => t.trim()).join(" | "), "¿Qué es el Método Un Día? | ¿Y si prefiero hacerlo yo? | ¿Tengo que salir yo en los videos? | ¿Qué es el plan completo? | ¿Cuánto tiempo me quita al mes? | ¿Ustedes publican y responden los mensajes? | ¿Necesito pagar pauta? | ¿Qué pasa si quiero más contenido? | ¿Qué garantizan? | ¿Cómo empezamos?");
 
   await page.locator("#planes").scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
   await page.locator('[data-elegir="p12"][data-modo="completo"]').click(); await page.waitForTimeout(1500); r = await leer(page);
@@ -366,7 +366,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
     igual("Calendario: no baja de 8, y una línea lo dice", c.n + " · " + c.aviso, "8 · 8 es el mínimo. Para mover un día, marca primero otro.");
     await tocar(pg, 0); c = await cal(pg);
     igual("Calendario: el día de grabación no se quita", c.grabacion + " · " + c.n + " · " + c.aviso, "1 · 8 · Este es tu único día de grabación.");
-    for (const k of [1, 3, 5, 6, 7, 8, 10]) await tocar(pg, k);
+    for (const k of [1, 3, 4, 6, 8, 9, 11]) await tocar(pg, k);   // siete días que arrancan vacíos (el mes arranca con Mi-S / L-J / M-V / Mi-S)
     c = await cal(pg);
     igual("Calendario: llega a 15", c.n + " · " + c.cuenta + " · " + c.aviso, "15 · 15 publicaciones al mes. Solo contenidos: $3.000.000. · ");
     await tocar(pg, 12); c = await cal(pg);
@@ -385,7 +385,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
     ok("Calendario → \"Armar este plan\" llega al cotizador", await pg.evaluate(() => { const t = document.getElementById("arma-tu-plan").getBoundingClientRect().top; return t > -5 && t < 200; }));
     igual("Calendario → \"Armar este plan\" cuenta como plan configurado", (await pg.evaluate(() => window.dataLayer.filter((e) => e.event === "PlanConfigurado").map((e) => e.value + ":" + e.currency))).join("|"), "1800000:COP");
     await pg.goto(BASE, { waitUntil: "networkidle" });
-    for (const k of [1, 3, 5, 6]) await tocar(pg, k);
+    for (const k of [1, 3, 4, 6]) await tocar(pg, k);
     await centrar(pg, "#cal-armar"); await pg.locator("#cal-armar").click(); await pg.waitForURL(/contenidos=12/); await pg.waitForTimeout(1500); rr = await leer(pg);
     igual("Calendario → \"Armar este plan\" con 12: usa el atajo de Plan 12", rr.nombre + " · " + rr.grandeTexto + " · " + (await mezclaActual(pg)) + " · " + (await pg.locator('[data-atajo="p12"]').getAttribute("aria-pressed")), "Plan 12 · $2.400.000 · 8/2/2 · true");
     await pg.goto(BASE + "planes/?contenidos=7#arma-tu-plan", { waitUntil: "networkidle" }); rr = await leer(pg);

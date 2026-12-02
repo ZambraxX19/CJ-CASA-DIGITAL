@@ -162,11 +162,11 @@
         <div class="con">
           <p class="cambia-rot">Con nosotros</p>
           <div class="rachas">
-            <div class="rachas-red firme" role="img" aria-label="Un mes con publicaciones todas las semanas: dos por semana, las cuatro semanas">
-              <i></i><i class="p"></i><i></i><i class="p"></i><i></i><i></i><i></i>
-              <i></i><i class="p"></i><i></i><i class="p"></i><i></i><i></i><i></i>
-              <i></i><i class="p"></i><i></i><i class="p"></i><i></i><i></i><i></i>
-              <i></i><i class="p"></i><i></i><i class="p"></i><i></i><i></i><i></i>
+            <div class="rachas-red firme" role="img" aria-label="Un mes con publicaciones todas las semanas: dos por semana, repartidas en días distintos">
+              <i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i>
+              <i></i><i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i>
+              <i></i><i></i><i class="p"></i><i></i><i></i><i class="p"></i><i></i>
+              <i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i>
             </div>
           </div>
         </div>
@@ -208,6 +208,7 @@
 </section>
 
 <!-- Método Un Día: los cinco pasos, el reel "Un día de grabación" y el calendario que se toca.
+     En los calendarios las publicaciones van repartidas por el mes (no siempre los mismos días de la semana): pedido del usuario, 2/12/2026.
      Los id vacíos son las anclas de cuando el sitio era una sola página (sin JavaScript llevan aquí). -->
 <section class="sec sec-m t-negro" id="metodo">
   <span class="ancla" id="como"></span><span class="ancla" id="problema"></span><span class="ancla" id="giro"></span><span class="ancla" id="treinta"></span>
@@ -249,10 +250,10 @@
         <figure>
           <div class="cal-dias" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
           <div class="cal-red" role="img" aria-label="Calendario del mes: un día de grabación y ocho días de publicación">
-            <i class="g" style="--n:0"><svg class="ic" aria-hidden="true"><use href="#i-camara"/></svg></i><i></i><i class="p" style="--n:1"></i><i></i><i class="p" style="--n:2"></i><i></i><i></i>
-            <i></i><i></i><i class="p" style="--n:3"></i><i></i><i class="p" style="--n:4"></i><i></i><i></i>
-            <i></i><i></i><i class="p" style="--n:5"></i><i></i><i class="p" style="--n:6"></i><i></i><i></i>
-            <i></i><i></i><i class="p" style="--n:7"></i><i></i><i class="p" style="--n:8"></i><i></i><i></i>
+            <i class="g" style="--n:0"><svg class="ic" aria-hidden="true"><use href="#i-camara"/></svg></i><i></i><i class="p" style="--n:1"></i><i></i><i></i><i class="p" style="--n:2"></i><i></i>
+            <i class="p" style="--n:3"></i><i></i><i></i><i class="p" style="--n:4"></i><i></i><i></i><i></i>
+            <i></i><i class="p" style="--n:5"></i><i></i><i></i><i class="p" style="--n:6"></i><i></i><i></i>
+            <i></i><i></i><i class="p" style="--n:7"></i><i></i><i></i><i class="p" style="--n:8"></i><i></i>
           </div>
           <figcaption class="leyenda"><span><i class="l-g"></i>Grabación</span><span><i class="l-p"></i>Publicación</span><span class="tipo">Mes tipo</span></figcaption>
         </figure>
@@ -325,30 +326,14 @@
   </div>
 </section>
 
-<!-- Videos. Una fila para el vertical (el de la primera pantalla, aquí con sonido) y otra para los tres horizontales.
+<!-- Videos: los tres horizontales. (El vertical de la primera pantalla no se repite aquí: pedido del usuario, 2/12/2026.)
      Lo único que se descarga al cargar es el cuadro de espera de cada uno: el video se pide cuando la persona oprime reproducir
      (preload="none"), y al reproducir uno se pausan los demás. Sin JavaScript, con los controles del navegador. -->
 <section class="sec sec-m t-oscuro" id="videos-ia">
   <div class="caja">
-    <div class="gal-cab">
-      <div>
-        <p class="etq rev"><span class="raya"></span>Videos</p>
-        <h2 class="tit t-h3 rev">Así se ven los videos que hacemos</h2>
-        <p class="cuerpo rev">Estos están hechos con IA: nadie los grabó. Los videos donde sales tú se graban en tu día de grabación.</p>
-      </div>
-      <figure class="vid vid-v rev" id="video-hero">
-        <div class="vid-marco">
-          <video controls playsinline preload="none" poster="/assets/img/sitio/video-hero-540v-v1.webp" width="720" height="1280" data-video="hero" aria-label="Así puede verse tu marca" aria-describedby="vd-hero">
-            <source src="/assets/video/cj-hero-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08, opus"'>
-            <source src="/assets/video/cj-hero-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
-            <a href="/assets/video/cj-hero-720v-v1.mp4">Ver el video (MP4, 2,1 MB)</a>
-          </video>
-          <p class="vid-etq">Así puede verse tu marca · Hecho con IA</p>
-          <button type="button" class="vid-play vid-ver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg>Ver el video<span class="sr">: Así puede verse tu marca</span></button>
-        </div>
-        <figcaption class="sr" id="vd-hero">Video vertical con sonido, el mismo de la primera pantalla: dueños de negocio en su local y productos en primer plano. Cierra con el logo de CJ. Hecho con IA.</figcaption>
-      </figure>
-    </div>
+    <p class="etq rev"><span class="raya"></span>Videos</p>
+    <h2 class="tit t-h3 rev">Así se ven los videos que hacemos</h2>
+    <p class="cuerpo rev">Estos están hechos con IA: nadie los grabó. Los videos donde sales tú se graban en tu día de grabación.</p>
     <div class="vids tira">
       <figure class="vid rev" id="video-nieve">
         <div class="vid-marco">
@@ -410,8 +395,8 @@
       <svg class="ic ic-g" aria-hidden="true"><use href="#i-sello"/></svg>
       <h2 class="dest">Garantizamos el número de piezas y la fecha de entrega.</h2>
       <div>
-        <p class="cuerpo">Antes de empezar acordamos contigo cuántas piezas son y qué día las recibes. Eso depende de nosotros y eso es lo que garantizamos. No prometemos ventas ni seguidores, porque nadie los controla.</p>
-        <p class="cuerpo">Lo que sí hacemos es trabajar cada mes para que te vea más gente: un plan, publicación constante y pauta sobre tu mejor contenido.</p>
+        <p class="cuerpo">Antes de empezar acordamos contigo cuántas piezas son y qué día las recibes. Eso depende de nosotros y eso es lo que garantizamos.</p>
+        <p class="cuerpo">Trabajamos cada mes para que te vea más gente: un plan, publicación constante y pauta sobre tu mejor contenido.</p>
       </div>
     </div>
     <div class="fomo" id="por-que-ahora">

@@ -59,14 +59,17 @@ VIDEOS = {
 }
 TOPE_VIDEO_MB = {"webm": 2.5, "mp4": 4.0}
 
-# Verticales (9:16), a 720 × 1280 y a los cuadros de la fuente (24). nombre: (archivo fuente, segundo de la carátula, con bucle mudo).
+# Verticales (9:16), a 720 × 1280 y a los cuadros de la fuente (24).
+# nombre: (archivo fuente, segundo de la carátula, con bucle mudo, con la versión con sonido).
 # Los que se publicaron en diciembre de 2026 se sacaron con estos mismos ajustes (un guion de ffmpeg aparte) desde los másteres:
 # hero-cj-v3-2-master.mp4, CJ-Reel-Film-Look-v8-9x16.mp4 y CJ-FOMO-pauta-v4-siyei.mp4.
 # El bucle es el mismo video del hero, sin sonido y a 540 × 960: es lo único que se reproduce solo (primera pantalla del inicio).
+# Del hero solo se publica el bucle: su versión con sonido estuvo en la galería del inicio y se quitó el 2/12/2026
+# (queda en el historial de git, commit 8505da0, por si vuelve).
 VIDEOS_VERTICALES = {
-    "hero":  ("hero-cj-v3-2-master.mp4", 0.5, True),
-    "undia": ("CJ-Reel-Film-Look-v8-9x16.mp4", 0.3, False),
-    "fomo":  ("CJ-FOMO-pauta-v4-siyei.mp4", 0.3, False),
+    "hero":  ("hero-cj-v3-2-master.mp4", 0.5, True, False),
+    "undia": ("CJ-Reel-Film-Look-v8-9x16.mp4", 0.3, False, True),
+    "fomo":  ("CJ-FOMO-pauta-v4-siyei.mp4", 0.3, False, True),
 }
 TOPE_BUCLE_KB = {"webm": 650, "mp4": 1024}
 
@@ -149,17 +152,19 @@ def video(fuente, nombre, hasta=None, cuadro=1.0):
         dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(ruta)], capture_output=True, text=True).stdout.strip()
         print(f"  {ruta.relative_to(RAIZ)}  {mb:.2f} MB  {float(dur):.2f} s" + ("  << PASA EL TOPE de %.1f MB" % tope if mb > tope else ""))
 
-def video_vertical(fuente, nombre, cuadro=0.5, con_bucle=False):
+def video_vertical(fuente, nombre, cuadro=0.5, con_bucle=False, con_sonido=True):
     """720 × 1280: AV1 en WebM (primera fuente) y H.264 en MP4 (Safari y iPhone), un cuadro clave cada 2 s. La carátula, a 540 × 960
     en WebP (la que usa el atributo poster) y en JPEG. Con con_bucle, además el bucle mudo a 540 × 960 para la primera pantalla."""
     DIR_VIDEO.mkdir(parents=True, exist_ok=True); DIR_IMG.mkdir(parents=True, exist_ok=True)
     vf = "scale=720:1280:flags=lanczos,format=yuv420p"
     webm, mp4 = DIR_VIDEO / f"cj-{nombre}-720v-{VERSION}.webm", DIR_VIDEO / f"cj-{nombre}-720v-{VERSION}.mp4"
-    ffmpeg("-i", fuente, "-vf", vf, "-c:v", "libsvtav1", "-preset", "6", "-crf", "40", "-g", "48", "-svtav1-params", "tune=0",
-           "-c:a", "libopus", "-b:a", "64k", "-ac", "2", "-map_metadata", "-1", webm)
-    ffmpeg("-i", fuente, "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "1400k", "-bufsize", "2800k",
-           "-profile:v", "high", "-g", "48", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-map_metadata", "-1", mp4)
-    salidas = [webm, mp4]
+    salidas = []
+    if con_sonido:
+        ffmpeg("-i", fuente, "-vf", vf, "-c:v", "libsvtav1", "-preset", "6", "-crf", "40", "-g", "48", "-svtav1-params", "tune=0",
+               "-c:a", "libopus", "-b:a", "64k", "-ac", "2", "-map_metadata", "-1", webm)
+        ffmpeg("-i", fuente, "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "1400k", "-bufsize", "2800k",
+               "-profile:v", "high", "-g", "48", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-map_metadata", "-1", mp4)
+        salidas = [webm, mp4]
     if con_bucle:
         vfb = "scale=540:960:flags=lanczos,format=yuv420p"
         bw, bm = DIR_VIDEO / f"cj-{nombre}-bucle-540v-{VERSION}.webm", DIR_VIDEO / f"cj-{nombre}-bucle-540v-{VERSION}.mp4"
@@ -180,11 +185,11 @@ def video_vertical(fuente, nombre, cuadro=0.5, con_bucle=False):
         print(f"  {ruta.relative_to(RAIZ)}  {kb(ruta) / 1024:.2f} MB" + ("  << PASA EL TOPE de %d KB" % tope if kb(ruta) > tope else ""))
 
 def verticales(carpeta, solo=None):
-    for nombre, (fuente, cuadro, con_bucle) in VIDEOS_VERTICALES.items():
+    for nombre, (fuente, cuadro, con_bucle, con_sonido) in VIDEOS_VERTICALES.items():
         if solo and nombre not in solo: continue
         ruta = pathlib.Path(carpeta) / fuente
         if not ruta.exists(): print(f"FALTA la fuente {ruta}"); continue
-        print(nombre); video_vertical(ruta, nombre, cuadro, con_bucle)
+        print(nombre); video_vertical(ruta, nombre, cuadro, con_bucle, con_sonido)
 
 def videos(carpeta, solo=None):
     for nombre, (fuente, hasta, cuadro) in VIDEOS.items():

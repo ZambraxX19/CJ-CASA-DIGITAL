@@ -7,7 +7,7 @@ en la rama `main`.
 
 | Dirección | Archivo | Qué tiene |
 |---|---|---|
-| `/` | `index.html` | Primera pantalla con el titular, el video vertical de muestra (mudo, en bucle, con pausa) y los botones → qué cambia en tu marca (hoy → con nosotros) → **Método Un Día** (cinco pasos, el reel "Un día de grabación" y el calendario que se puede tocar) → los cinco atajos "¿Qué buscas?" → los videos (`/#videos-ia`) → la garantía y el reel de por qué no dejarlo para después |
+| `/` | `index.html` | Primera pantalla con el titular, el video vertical de muestra (mudo, en bucle, con pausa) y los botones → qué cambia en tu marca (hoy → con nosotros) → **Método Un Día** (cinco pasos, el reel "Un día de grabación" y el calendario que se puede tocar) → los cinco atajos "¿Qué buscas?" → los tres videos horizontales (`/#videos-ia`) → la garantía y el reel de por qué no dejarlo para después |
 | `/planes/` | `planes/index.html` | Título de logro → qué cambia con cada plan, sin precio (`#que-cambia`) → la versión honesta, el método en una franja y la garantía (`#version-honesta`) → los tres planes con precio (`#planes`) → **Arma tu plan** (el cotizador, `#arma-tu-plan`) → solo contenidos o plan completo (`#solo-o-completo`) → video con IA, con los tres cortos (`#video-ia`) → qué incluye (`#incluye`) → la cuenta de hacerlo tú mismo (`#la-cuenta`) → tus primeros 30 días (`#primeros-30-dias`) → Start Content (`#start-content`) → las preguntas (`#preguntas`) |
 | `/como-funciona/` | `como-funciona/index.html` | El reel del método en la cabecera, las frases del cliente, la versión honesta (con "La gente le cree a una persona"), el Método Un Día en cinco pasos (`#proceso`), el ritmo del mes (tú / nosotros) y la garantía (`#garantia`) |
 | `/otros-servicios/` | `otros-servicios/index.html` | IA para tu negocio (página web, automatización, capacitación, portafolio y presentaciones) y Speak |
@@ -103,12 +103,12 @@ si cambia un precio, hay que volver a sacarlos.
   | Video | Archivos | Formato | Dónde se ve | Etiqueta |
   |---|---|---|---|---|
   | Bucle de la primera pantalla | `cj-hero-bucle-540v-v1` | 9:16, 540 × 960, sin sonido, 18,75 s | Inicio, primera pantalla | Así puede verse tu marca · Hecho con IA |
-  | Hero, con sonido | `cj-hero-720v-v1` | 9:16, 720 × 1280 | Inicio, `#videos-ia` | Así puede verse tu marca · Hecho con IA |
   | Reel "Un día de grabación" | `cj-undia-720v-v1` | 9:16, 720 × 1280 | Inicio, `#metodo`, y cabecera de `/como-funciona/` | Así trabajamos |
   | Reel de por qué no dejarlo para después | `cj-fomo-720v-v1` | 9:16, 720 × 1280 | Inicio, `#garantia` | Por qué no dejarlo para después |
   | Nieve, acantilado y búnker | `cj-<nombre>-720-v1` | 16:9, 1280 × 720 | Inicio, `#videos-ia`, y `/planes/`, `#video-ia` | Video con IA |
 
-  Las carátulas de los verticales son `video-<nombre>-540v-v1.webp` (el `.jpg` queda de respaldo, sin usar) y las de los
+  Del hero solo se publica el bucle: su versión con sonido estuvo en la galería del inicio y se quitó (queda en el
+  historial de git, commit `8505da0`). Las carátulas de los verticales son `video-<nombre>-540v-v1.webp` (el `.jpg` queda de respaldo, sin usar) y las de los
   horizontales, `video-<nombre>-960-v1.webp`.
 - **Cómo se sacan:** con `herramientas/medios.py`, que no se publica (`videos` para los horizontales y `verticales`
   para los 9:16 y el bucle; los ajustes de cada uno están en las tablas `VIDEOS` y `VIDEOS_VERTICALES`). Recorta a la proporción de cada hueco y exporta
@@ -139,6 +139,10 @@ si cambia un precio, hay que volver a sacarlos.
   contactamos" (se hizo para pauta) y el otro trae cifras con su fuente dentro del video. El de "búnker" está cortado en
   el segundo 22,9, antes de un llamado que solo aplica en TikTok. La primera reproducción de cada uno queda medida como
   `VideoReproducido`.
+- **Calendarios** (el que se toca en el inicio, los mini calendarios de "hoy → con nosotros" y los de las tarjetas de
+  `/planes/`): las publicaciones van repartidas por el mes, no siempre en los mismos días de la semana. Plan 8, L-J /
+  M-V / Mi-S / L-J; Plan 12, L-Mi-V y M-J-S alternados; Plan 15, un día sí y un día no. Si se agrega un calendario, sigue
+  ese patrón (y `assets/img/og.png`, la imagen para compartir, trae el mismo mes del calendario del inicio).
 - En el pie de todas las páginas dice que las imágenes y los videos están hechos con IA.
 
 ## Cambiar el WhatsApp

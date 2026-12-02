@@ -1,0 +1,31 @@
+<!-- La imagen para compartir (assets/img/og.png). No se publica. Para rehacerla: abrir este archivo en un navegador a 1200 × 630 px y capturar
+     la pantalla (con Playwright: viewport de 1200 × 630 y page.screenshot). El calendario es el mismo mes del calendario del inicio. -->
+<!doctype html><html lang="es-CO"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/estilos.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #01120B; }
+  .logo { position: absolute; left: 62px; top: 62px; width: 176px; height: auto; }
+  h1 { position: absolute; left: 66px; top: 154px; font-family: "Gobold", sans-serif; font-size: 86px; line-height: 97px; letter-spacing: .012em; text-transform: uppercase; color: #fff; margin: 0; }
+  h1 em { font-style: normal; color: #BFFE4D; display: block; }
+  .c { position: absolute; left: 666px; top: 142px; width: 470px; }
+  .c .cal-dias { gap: 8px; margin-bottom: 10px; font-size: 13px; color: #fff; }
+  .c .cal-red { gap: 8px; }
+  .c .cal-red i { height: 66px; border-radius: 12px; background: rgba(255,255,255,.09); }
+  .c .cal-red .g { background: #BFFE4D; } .c .cal-red .g .ic { width: 30px; height: 30px; }
+  .c .cal-red .p { background: #9133E7; } .c .cal-red .p::after { width: 10px; height: 10px; }
+  .c .leyenda { margin-top: 16px; font-size: 13px; color: #fff; } .c .leyenda .tipo { font-size: 16px; }
+</style></head><body class="t-oscuro">
+<svg class="oculto" aria-hidden="true"><symbol id="i-camara" viewBox="0 0 24 24"><rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 11l5-3v8l-5-3z"/></symbol></svg>
+<img class="logo" src="../assets/img/logo-cj-blanco.png" alt="">
+<h1>Un día de<br>grabación.<em>Contenido<br>todo el mes.</em></h1>
+<div class="c">
+  <div class="cal-dias"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+  <div class="cal-red">
+    <i class="g"><svg class="ic"><use href="#i-camara"/></svg></i><i></i><i class="p"></i><i></i><i></i><i class="p"></i><i></i>
+    <i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i>
+    <i></i><i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i>
+    <i></i><i></i><i class="p"></i><i></i><i></i><i class="p"></i><i></i>
+  </div>
+  <div class="leyenda"><span><i class="l-g"></i>Grabación</span><span><i class="l-p"></i>Publicación</span><span class="tipo">Mes tipo</span></div>
+</div>
+</body></html>
