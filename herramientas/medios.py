@@ -9,6 +9,7 @@ se le pasan por carpeta.
     python3 herramientas/medios.py portadas                                 # la página 1 de cada PDF de portafolios/
     python3 herramientas/medios.py videos    <carpeta con los videos>       # los horizontales (16:9), según la tabla VIDEOS
     python3 herramientas/medios.py verticales <carpeta con los videos>      # los verticales (9:16) y el bucle mudo, según VIDEOS_VERTICALES
+    python3 herramientas/medios.py clips     <carpeta con los recortes>     # los clips con IA sin sonido, según CLIPS_IA
     python3 herramientas/medios.py una <fuente> <nombre> --proporcion 3:2 --anchos 480,800,1200 [--foco 0.5,0.5]
     python3 herramientas/medios.py pesos                                    # lista lo publicado y avisa lo que pasa del tope
 
@@ -20,7 +21,7 @@ from PIL import Image
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 VERSION = "v1"
-VERSION_PORTADAS = "v2"   # v2: portafolios versión 5 (diciembre de 2026)
+VERSION_PORTADAS = "v3"   # v2: portafolios versión 5 (2/12/2026); v3: los mismos, con la estrategia, las tres formas de video y sin lo que "no garantizamos" (2/12/2026)
 DIR_IMG, DIR_PORTADAS, DIR_VIDEO = RAIZ / "assets/img/sitio", RAIZ / "assets/img/portadas", RAIZ / "assets/video"
 
 # Calidad de partida y piso. Si un archivo pasa su tope, se baja de 5 en 5 hasta el piso.
@@ -72,6 +73,18 @@ VIDEOS_VERTICALES = {
     "fomo":  ("CJ-FOMO-pauta-v4-siyei.mp4", 0.3, False, True),
 }
 TOPE_BUCLE_KB = {"webm": 650, "mp4": 1024}
+
+# Clips con IA (9:16, 720 × 1280, sin sonido, de 4 a 6 s): las muestras "100 % con IA" del inicio y de /planes/.
+# nombre: (recorte ya revisado, carátula). La fuente de cada uno es un recorte en H.264 a 720 × 1280, ya cortado en el tramo
+# que se revisó cuadro por cuadro; de qué original sale cada recorte y en qué segundos está en el repo del equipo
+# (clientes/cj-casa-digital/web/seleccion-videos-ia-2026-12-02.md). El MP4 se publica tal cual (sin volver a comprimir, sin
+# metadatos) y el WebM se saca de él. Regla: los nombres de archivo dicen qué se ve, nunca de quién es el producto.
+CLIPS_IA = {
+    "selfie":    ("02-selfie-en-carro_720x1280.mp4", "02-selfie-en-carro_720x1280_caratula.jpg"),
+    "producto":  ("01-producto-en-manos_720x1280.mp4", "01-producto-en-manos_720x1280_caratula.jpg"),
+    "editorial": ("03-editorial-azotea_720x1280.mp4", "03-editorial-azotea_720x1280_caratula.jpg"),
+}
+TOPE_CLIP_KB = {"webm": 450, "mp4": 650}
 
 
 def kb(ruta): return ruta.stat().st_size / 1024
@@ -191,6 +204,22 @@ def verticales(carpeta, solo=None):
         if not ruta.exists(): print(f"FALTA la fuente {ruta}"); continue
         print(nombre); video_vertical(ruta, nombre, cuadro, con_bucle, con_sonido)
 
+def clips(carpeta, solo=None):
+    carpeta = pathlib.Path(carpeta); DIR_VIDEO.mkdir(parents=True, exist_ok=True); DIR_IMG.mkdir(parents=True, exist_ok=True)
+    for nombre, (fuente, caratula) in CLIPS_IA.items():
+        if solo and nombre not in solo: continue
+        if not (carpeta / fuente).exists(): print(f"FALTA la fuente {carpeta / fuente}"); continue
+        webm, mp4 = DIR_VIDEO / f"cj-ia-{nombre}-720v-{VERSION}.webm", DIR_VIDEO / f"cj-ia-{nombre}-720v-{VERSION}.mp4"
+        ffmpeg("-i", carpeta / fuente, "-an", "-c:v", "libsvtav1", "-preset", "5", "-crf", "38", "-g", "48", "-svtav1-params", "tune=0",
+               "-pix_fmt", "yuv420p", "-map_metadata", "-1", webm)
+        ffmpeg("-i", carpeta / fuente, "-an", "-c:v", "copy", "-map_metadata", "-1", "-movflags", "+faststart", mp4)
+        im = Image.open(carpeta / caratula).convert("RGB").resize((540, 960), Image.LANCZOS)
+        im.save(DIR_IMG / f"video-ia-{nombre}-540v-{VERSION}.webp", "WEBP", quality=74, method=6)
+        im.save(DIR_IMG / f"video-ia-{nombre}-540v-{VERSION}.jpg", "JPEG", quality=76, optimize=True)
+        for ruta in (webm, mp4):
+            tope = TOPE_CLIP_KB[ruta.suffix[1:]]
+            print(f"  {ruta.relative_to(RAIZ)}  {kb(ruta):.0f} KB" + ("  << PASA EL TOPE de %d KB" % tope if kb(ruta) > tope else ""))
+
 def videos(carpeta, solo=None):
     for nombre, (fuente, hasta, cuadro) in VIDEOS.items():
         if solo and nombre not in solo: continue
@@ -206,6 +235,7 @@ def pesos():
             total += ruta.stat().st_size; partes = ruta.stem.split("-")
             tope = None
             if "-bucle-" in ruta.name: tope = TOPE_BUCLE_KB[ruta.suffix[1:]]
+            elif ruta.name.startswith("cj-ia-"): tope = TOPE_CLIP_KB[ruta.suffix[1:]]
             elif ruta.suffix in (".webm", ".mp4"): tope = TOPE_VIDEO_MB[ruta.suffix[1:]] * 1024
             elif len(partes) > 2 and partes[-2].isdigit(): tope = TOPES.get(int(partes[-2]), {}).get(ruta.suffix[1:])
             if tope and kb(ruta) > tope: malos += 1; print(f"PASA EL TOPE ({tope:.0f} KB): {ruta.relative_to(RAIZ)}  {kb(ruta):.1f} KB")
@@ -219,6 +249,7 @@ if __name__ == "__main__":
     sub.add_parser("portadas")
     a = sub.add_parser("videos"); a.add_argument("carpeta"); a.add_argument("--solo", nargs="*")
     a = sub.add_parser("verticales"); a.add_argument("carpeta"); a.add_argument("--solo", nargs="*")
+    a = sub.add_parser("clips"); a.add_argument("carpeta"); a.add_argument("--solo", nargs="*")
     a = sub.add_parser("una"); a.add_argument("fuente"); a.add_argument("nombre"); a.add_argument("--proporcion", default="4:3")
     a.add_argument("--anchos", default="480,800,1200"); a.add_argument("--foco", default="0.5,0.5")
     sub.add_parser("pesos")
@@ -227,6 +258,7 @@ if __name__ == "__main__":
     elif o.orden == "portadas": portadas()
     elif o.orden == "videos": videos(o.carpeta, o.solo)
     elif o.orden == "verticales": verticales(o.carpeta, o.solo)
+    elif o.orden == "clips": clips(o.carpeta, o.solo)
     elif o.orden == "una":
         exportar(recortar(Image.open(o.fuente), tuple(map(int, o.proporcion.split(":"))), tuple(map(float, o.foco.split(",")))), DIR_IMG, o.nombre, tuple(map(int, o.anchos.split(","))))
     elif o.orden == "pesos": sys.exit(1 if pesos() else 0)
