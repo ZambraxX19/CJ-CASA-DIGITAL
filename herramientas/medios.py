@@ -7,7 +7,8 @@ se le pasan por carpeta.
 
     python3 herramientas/medios.py imagenes  <carpeta con las fuentes PNG>   # las del sitio, según la tabla IMAGENES
     python3 herramientas/medios.py portadas                                 # la página 1 de cada PDF de portafolios/
-    python3 herramientas/medios.py videos    <carpeta con los videos>       # según la tabla VIDEOS
+    python3 herramientas/medios.py videos    <carpeta con los videos>       # los horizontales (16:9), según la tabla VIDEOS
+    python3 herramientas/medios.py verticales <carpeta con los videos>      # los verticales (9:16) y el bucle mudo, según VIDEOS_VERTICALES
     python3 herramientas/medios.py una <fuente> <nombre> --proporcion 3:2 --anchos 480,800,1200 [--foco 0.5,0.5]
     python3 herramientas/medios.py pesos                                    # lista lo publicado y avisa lo que pasa del tope
 
@@ -56,6 +57,17 @@ VIDEOS = {
     "bunker":     ("copy_E80DDF26-E811-4263-A5B9-88EDFFAE5385.mov", 22.9, 10.167),
 }
 TOPE_VIDEO_MB = {"webm": 2.5, "mp4": 4.0}
+
+# Verticales (9:16), a 720 × 1280 y a los cuadros de la fuente (24). nombre: (archivo fuente, segundo de la carátula, con bucle mudo).
+# Los que se publicaron en diciembre de 2026 se sacaron con estos mismos ajustes (un guion de ffmpeg aparte) desde los másteres:
+# hero-cj-v3-2-master.mp4, CJ-Reel-Film-Look-v8-9x16.mp4 y CJ-FOMO-pauta-v4-siyei.mp4.
+# El bucle es el mismo video del hero, sin sonido y a 540 × 960: es lo único que se reproduce solo (primera pantalla del inicio).
+VIDEOS_VERTICALES = {
+    "hero":  ("hero-cj-v3-2-master.mp4", 0.5, True),
+    "undia": ("CJ-Reel-Film-Look-v8-9x16.mp4", 0.3, False),
+    "fomo":  ("CJ-FOMO-pauta-v4-siyei.mp4", 0.3, False),
+}
+TOPE_BUCLE_KB = {"webm": 650, "mp4": 1024}
 
 
 def kb(ruta): return ruta.stat().st_size / 1024
@@ -136,6 +148,43 @@ def video(fuente, nombre, hasta=None, cuadro=1.0):
         dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(ruta)], capture_output=True, text=True).stdout.strip()
         print(f"  {ruta.relative_to(RAIZ)}  {mb:.2f} MB  {float(dur):.2f} s" + ("  << PASA EL TOPE de %.1f MB" % tope if mb > tope else ""))
 
+def video_vertical(fuente, nombre, cuadro=0.5, con_bucle=False):
+    """720 × 1280: AV1 en WebM (primera fuente) y H.264 en MP4 (Safari y iPhone), un cuadro clave cada 2 s. La carátula, a 540 × 960
+    en WebP (la que usa el atributo poster) y en JPEG. Con con_bucle, además el bucle mudo a 540 × 960 para la primera pantalla."""
+    DIR_VIDEO.mkdir(parents=True, exist_ok=True); DIR_IMG.mkdir(parents=True, exist_ok=True)
+    vf = "scale=720:1280:flags=lanczos,format=yuv420p"
+    webm, mp4 = DIR_VIDEO / f"cj-{nombre}-720v-{VERSION}.webm", DIR_VIDEO / f"cj-{nombre}-720v-{VERSION}.mp4"
+    ffmpeg("-i", fuente, "-vf", vf, "-c:v", "libsvtav1", "-preset", "6", "-crf", "40", "-g", "48", "-svtav1-params", "tune=0",
+           "-c:a", "libopus", "-b:a", "64k", "-ac", "2", "-map_metadata", "-1", webm)
+    ffmpeg("-i", fuente, "-vf", vf, "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-maxrate", "1400k", "-bufsize", "2800k",
+           "-profile:v", "high", "-g", "48", "-movflags", "+faststart", "-c:a", "aac", "-b:a", "96k", "-ac", "2", "-map_metadata", "-1", mp4)
+    salidas = [webm, mp4]
+    if con_bucle:
+        vfb = "scale=540:960:flags=lanczos,format=yuv420p"
+        bw, bm = DIR_VIDEO / f"cj-{nombre}-bucle-540v-{VERSION}.webm", DIR_VIDEO / f"cj-{nombre}-bucle-540v-{VERSION}.mp4"
+        ffmpeg("-i", fuente, "-vf", vfb, "-an", "-c:v", "libsvtav1", "-preset", "6", "-crf", "44", "-g", "48", "-svtav1-params", "tune=0", "-map_metadata", "-1", bw)
+        ffmpeg("-i", fuente, "-vf", vfb, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-maxrate", "900k", "-bufsize", "1800k",
+               "-profile:v", "high", "-g", "48", "-movflags", "+faststart", "-map_metadata", "-1", bm)
+        salidas += [bw, bm]
+    with tempfile.TemporaryDirectory() as tmp:
+        png = pathlib.Path(tmp) / "cuadro.png"
+        ffmpeg("-ss", f"{cuadro:.3f}", "-i", fuente, "-frames:v", "1", "-vf", "scale=540:960:flags=lanczos", png)
+        im = Image.open(png).convert("RGB")
+        im.save(DIR_IMG / f"video-{nombre}-540v-{VERSION}.webp", "WEBP", quality=74, method=6)
+        im.save(DIR_IMG / f"video-{nombre}-540v-{VERSION}.jpg", "JPEG", quality=76, optimize=True)
+        print(f"carátula de {nombre} (segundo {cuadro}): {kb(DIR_IMG / f'video-{nombre}-540v-{VERSION}.webp'):.1f} KB en WebP")
+    for ruta in salidas:
+        es_bucle = "-bucle-" in ruta.name
+        tope = TOPE_BUCLE_KB[ruta.suffix[1:]] if es_bucle else TOPE_VIDEO_MB[ruta.suffix[1:]] * 1024
+        print(f"  {ruta.relative_to(RAIZ)}  {kb(ruta) / 1024:.2f} MB" + ("  << PASA EL TOPE de %d KB" % tope if kb(ruta) > tope else ""))
+
+def verticales(carpeta, solo=None):
+    for nombre, (fuente, cuadro, con_bucle) in VIDEOS_VERTICALES.items():
+        if solo and nombre not in solo: continue
+        ruta = pathlib.Path(carpeta) / fuente
+        if not ruta.exists(): print(f"FALTA la fuente {ruta}"); continue
+        print(nombre); video_vertical(ruta, nombre, cuadro, con_bucle)
+
 def videos(carpeta, solo=None):
     for nombre, (fuente, hasta, cuadro) in VIDEOS.items():
         if solo and nombre not in solo: continue
@@ -150,7 +199,8 @@ def pesos():
         for ruta in sorted(carpeta.glob("*")):
             total += ruta.stat().st_size; partes = ruta.stem.split("-")
             tope = None
-            if ruta.suffix in (".webm", ".mp4"): tope = TOPE_VIDEO_MB[ruta.suffix[1:]] * 1024
+            if "-bucle-" in ruta.name: tope = TOPE_BUCLE_KB[ruta.suffix[1:]]
+            elif ruta.suffix in (".webm", ".mp4"): tope = TOPE_VIDEO_MB[ruta.suffix[1:]] * 1024
             elif len(partes) > 2 and partes[-2].isdigit(): tope = TOPES.get(int(partes[-2]), {}).get(ruta.suffix[1:])
             if tope and kb(ruta) > tope: malos += 1; print(f"PASA EL TOPE ({tope:.0f} KB): {ruta.relative_to(RAIZ)}  {kb(ruta):.1f} KB")
         print(f"{carpeta.relative_to(RAIZ)}: {len(list(carpeta.glob('*')))} archivos, {total / 1048576:.2f} MB")
@@ -162,6 +212,7 @@ if __name__ == "__main__":
     a = sub.add_parser("imagenes"); a.add_argument("carpeta"); a.add_argument("--solo", nargs="*")
     sub.add_parser("portadas")
     a = sub.add_parser("videos"); a.add_argument("carpeta"); a.add_argument("--solo", nargs="*")
+    a = sub.add_parser("verticales"); a.add_argument("carpeta"); a.add_argument("--solo", nargs="*")
     a = sub.add_parser("una"); a.add_argument("fuente"); a.add_argument("nombre"); a.add_argument("--proporcion", default="4:3")
     a.add_argument("--anchos", default="480,800,1200"); a.add_argument("--foco", default="0.5,0.5")
     sub.add_parser("pesos")
@@ -169,6 +220,7 @@ if __name__ == "__main__":
     if o.orden == "imagenes": imagenes(o.carpeta, o.solo)
     elif o.orden == "portadas": portadas()
     elif o.orden == "videos": videos(o.carpeta, o.solo)
+    elif o.orden == "verticales": verticales(o.carpeta, o.solo)
     elif o.orden == "una":
         exportar(recortar(Image.open(o.fuente), tuple(map(int, o.proporcion.split(":"))), tuple(map(float, o.foco.split(",")))), DIR_IMG, o.nombre, tuple(map(int, o.anchos.split(","))))
     elif o.orden == "pesos": sys.exit(1 if pesos() else 0)
