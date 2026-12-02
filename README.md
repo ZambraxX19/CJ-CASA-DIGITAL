@@ -7,8 +7,8 @@ en la rama `main`.
 
 | Dirección | Archivo | Qué tiene |
 |---|---|---|
-| `/` | `index.html` | Primera pantalla con el titular, el video vertical de muestra (mudo, en bucle, con pausa) y los botones → qué cambia en tu marca (hoy → con nosotros) → **Método Un Día** (cinco pasos, el reel "Un día de grabación" y el calendario que se puede tocar) → los cinco atajos "¿Qué buscas?" → los tres videos horizontales (`/#videos-ia`) → la garantía y el reel de por qué no dejarlo para después |
-| `/planes/` | `planes/index.html` | Título de logro → qué cambia con cada plan, sin precio (`#que-cambia`) → la versión honesta, el método en una franja y la garantía (`#version-honesta`) → los tres planes con precio (`#planes`) → **Arma tu plan** (el cotizador, `#arma-tu-plan`) → solo contenidos o plan completo (`#solo-o-completo`) → video con IA, con los tres cortos (`#video-ia`) → qué incluye (`#incluye`) → la cuenta de hacerlo tú mismo (`#la-cuenta`) → tus primeros 30 días (`#primeros-30-dias`) → Start Content (`#start-content`) → las preguntas (`#preguntas`) |
+| `/` | `index.html` | Primera pantalla con el titular, el video vertical de muestra (mudo, en bucle, con pausa) y los botones → qué cambia en tu marca (hoy → con nosotros) → **Método Un Día** (cinco pasos, el reel "Un día de grabación" y el calendario que se puede tocar) → los cinco atajos "¿Qué buscas?" → lo que nos hace distintos: las tres formas de hacer un video, tres clips verticales con IA y los tres cortos horizontales (`/#videos-ia`) → la garantía y el reel de por qué no dejarlo para después |
+| `/planes/` | `planes/index.html` | Título de logro → qué cambia con cada plan, sin precio (`#que-cambia`) → la versión honesta, el método en una franja y la garantía (`#version-honesta`) → los tres planes con precio (`#planes`) → **Arma tu plan** (el cotizador, `#arma-tu-plan`) → solo contenidos o plan completo (`#solo-o-completo`) → video con IA, con los clips y los tres cortos (`#video-ia`) → qué incluye (`#incluye`) y "Con el plan completo, además": la estrategia en cuatro pasos (`#estrategia`) → la cuenta de hacerlo tú mismo (`#la-cuenta`) → tus primeros 30 días (`#primeros-30-dias`) → Start Content (`#start-content`) → las preguntas (`#preguntas`) |
 | `/como-funciona/` | `como-funciona/index.html` | El reel del método en la cabecera, las frases del cliente, la versión honesta (con "La gente le cree a una persona"), el Método Un Día en cinco pasos (`#proceso`), el ritmo del mes (tú / nosotros) y la garantía (`#garantia`) |
 | `/otros-servicios/` | `otros-servicios/index.html` | IA para tu negocio (página web, automatización, capacitación, portafolio y presentaciones) y Speak |
 | `/portafolios/` | `portafolios/index.html` | Los cinco PDF, cada uno con su línea de logro. Los PDF están en esa misma carpeta y no cambian de dirección |
@@ -47,10 +47,13 @@ No hay paso de compilación, así que estos bloques están copiados a mano. Si c
 - **Los cinco pasos del Método Un Día:** en el inicio (`#metodo`) y en `/planes/` (`#version-honesta`), con los mismos
   textos. En `/como-funciona/` (`#proceso`) va la versión larga de cada paso.
 - **El ritmo del mes (tú / nosotros):** en `/planes/` (`#primeros-30-dias`) y en `/como-funciona/` (`#ritmo-del-mes`).
-- **Los tres cortos con IA:** en el inicio (`#videos-ia`) y en `/planes/` (`#video-ia`).
+- **Los tres clips verticales y los tres cortos con IA:** en el inicio (`#videos-ia`) y en `/planes/` (`#video-ia`).
+- **La estrategia** se cuenta igual en cinco sitios de `/planes/`: el paso 1 del método, el bloque `#estrategia`, la primera
+  fila de la tabla "quién lo hace", la descripción del adicional en el cotizador y la pregunta "¿Qué es el plan completo?".
 - **El reel "Un día de grabación":** en el inicio (`#metodo`) y en la cabecera de `/como-funciona/`.
 - **El dato del 47 %** va siempre con su fuente al lado ("EY, Future Consumer Index 2025, Colombia."): inicio, `/planes/`
-  y `/como-funciona/`. Es el único porcentaje del sitio; `node pruebas/cotizador.test.js` falla si aparece otro.
+  y `/como-funciona/`. Es el único porcentaje del sitio, aparte de "100 % con IA" (el nombre de una forma de hacer un video);
+  `node pruebas/cotizador.test.js` falla si aparece otro.
 
 Lo fijo de abajo en celular no es parte de esos bloques: `/planes/` lleva la barra del plan armado (`.plan-barra`) y
 las demás el botón de WhatsApp (`.wa-flota`). Nunca los dos en la misma página.
@@ -68,6 +71,9 @@ Todos los precios salen del objeto `CJ_PLAN`, al inicio de `assets/js/app.js`:
 - **Una sola vez:** Speak Pro ($800.000, 4 clases) o Speak Pro Max ($1.600.000, 8 clases), en `speak`. Son los mismos
   precios que se ven en Otros servicios y en la tarjeta del inicio.
 - **Plan completo:** contenidos + estrategia del mes + una red + pauta básica. No es un precio aparte: es la suma.
+- **Si la persona quiere más contenido** (`extra`): un video después del día de grabación ($300.000), ese video con IA
+  ($500.000) y otro día de grabación ($500.000, sin contar los videos). No entran al cotizador: se dicen en la pregunta
+  "¿Qué pasa si quiero más contenido?" de `/planes/`, con `data-p`.
 - **Start Content:** `startContent.precio` ($1.200.000, pago único). No entra al cotizador: se muestra en `/planes/` y
   en la tarjeta del inicio.
 - **Otros servicios** (página web, automatización, capacitación en IA, portafolio y presentaciones): no tienen precio.
@@ -105,13 +111,14 @@ si cambia un precio, hay que volver a sacarlos.
   | Bucle de la primera pantalla | `cj-hero-bucle-540v-v1` | 9:16, 540 × 960, sin sonido, 18,75 s | Inicio, primera pantalla | Así puede verse tu marca · Hecho con IA |
   | Reel "Un día de grabación" | `cj-undia-720v-v1` | 9:16, 720 × 1280 | Inicio, `#metodo`, y cabecera de `/como-funciona/` | Así trabajamos |
   | Reel de por qué no dejarlo para después | `cj-fomo-720v-v1` | 9:16, 720 × 1280 | Inicio, `#garantia` | Por qué no dejarlo para después |
-  | Nieve, acantilado y búnker | `cj-<nombre>-720-v1` | 16:9, 1280 × 720 | Inicio, `#videos-ia`, y `/planes/`, `#video-ia` | Video con IA |
+  | Clips con IA: selfie, producto y editorial | `cj-ia-<nombre>-720v-v1` | 9:16, 720 × 1280, sin sonido, de 4 a 6 s | Inicio, `#videos-ia`, y `/planes/`, `#video-ia` | 100 % con IA · Gafas de sol · … |
+  | Nieve, acantilado y búnker | `cj-<nombre>-720-v1` | 16:9, 1280 × 720 | Inicio, `#videos-ia`, y `/planes/`, `#video-ia` | 100 % con IA |
 
   Del hero solo se publica el bucle: su versión con sonido estuvo en la galería del inicio y se quitó (queda en el
   historial de git, commit `8505da0`). Las carátulas de los verticales son `video-<nombre>-540v-v1.webp` (el `.jpg` queda de respaldo, sin usar) y las de los
   horizontales, `video-<nombre>-960-v1.webp`.
-- **Cómo se sacan:** con `herramientas/medios.py`, que no se publica (`videos` para los horizontales y `verticales`
-  para los 9:16 y el bucle; los ajustes de cada uno están en las tablas `VIDEOS` y `VIDEOS_VERTICALES`). Recorta a la proporción de cada hueco y exporta
+- **Cómo se sacan:** con `herramientas/medios.py`, que no se publica (`videos` para los horizontales, `verticales`
+  para los 9:16 y el bucle, y `clips` para los clips con IA; los ajustes están en las tablas `VIDEOS`, `VIDEOS_VERTICALES` y `CLIPS_IA`). Recorta a la proporción de cada hueco y exporta
   AVIF, WebP y un JPEG de respaldo en 480, 800 y 1.200 px (portadas: 220, 400 y 640), cuidando el tope de peso de cada
   archivo. `python3 herramientas/medios.py --help` dice cómo. Las fuentes grandes (PNG de 2k, videos en 4K) no van en
   el repo.
@@ -131,6 +138,13 @@ si cambia un precio, hay que volver a sacarlos.
   espera. El video se pide cuando la persona oprime reproducir, y al reproducir uno se pausan los demás. Cada uno lleva
   su etiqueta (`.vid-etq`) sobre el cuadro de espera. Los verticales y los horizontales van en filas separadas; en
   celular los tres horizontales son una tira que se desliza. Sin JavaScript funcionan con los controles del navegador.
+- **Clips con IA** (`video[data-clip]` dentro de un grupo `[data-clips]`, en `app.js` "Clips con IA"): sin sonido. Se mueven
+  de a uno cuando el grupo lleva un momento a la vista (al terminar uno sigue el siguiente, en ronda); si la persona oprime
+  uno, ese se queda repitiéndose. Un botón pausa o reanuda el grupo, y si la persona los pausa no vuelven a arrancar solos.
+  No arrancan con "menos movimiento" ni con ahorro de datos, ni antes de que cargue la página, y se detienen si empieza a
+  sonar otro video. El archivo de cada clip se pide cuando le toca moverse. No se miden. En celular van en una tira.
+  **De los productos que salen se dice qué son, nunca de quién son:** ni en el texto, ni en `alt`, ni en nombres de archivo,
+  ni en comentarios. Las formas "Grabado contigo" y "Grabado contigo + IA" van sin video hasta que haya una muestra publicable.
 - **Video de la primera pantalla** (`#hero-video`, en `app.js` "Video de la primera pantalla"): es el único que se
   reproduce solo. Va mudo y en bucle, con botón de pausa. Al cargar solo se pide su carátula (va precargada en el
   `<head>`); el video se pide cuando la página terminó de cargar. No arranca si la persona pidió menos movimiento o

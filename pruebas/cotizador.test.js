@@ -431,10 +431,11 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
   page = await abrir(ctx);
   const texto = (await page.evaluate(() => document.body.innerText + " " + document.head.innerText + " " + [...document.querySelectorAll("meta[content]")].map((m) => m.content).join(" "))).replace(/\s+/g, " ");
   const prohibido = [/cupo/i, /hollywood/i, /descuento/i, /testimoni/i, /caso de éxito/i, /triplic/i, /USD/, /clientes (felices|satisfechos|atendidos)/i, /años de experiencia/i, /indistinguible/i, /viral/i, /últim[oa]s/i, /oferta/i, /\d+ ?%/, /garantizamos (ventas|resultados|seguidores)/i, /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u];
-  // Único porcentaje permitido: el dato de mercado del copy aprobado el 2/12/2026 ("el 47 % de los colombianos…"), y solo con su fuente a la vista.
-  const sinElDato = texto.replace(/el 47 % de los colombianos descubre productos nuevos/g, "");
+  // Porcentajes permitidos: el dato de mercado del copy aprobado el 2/12/2026 ("el 47 % de los colombianos…"), solo con su fuente a la vista,
+  // y "100 % con IA", que es el nombre de una forma de hacer un video (no una cifra de resultados).
+  const sinElDato = texto.replace(/el 47 % de los colombianos descubre productos nuevos/g, "").replace(/100 % con IA/gi, "");
   igual("Nada de lo prohibido en el texto de la página", prohibido.filter((re) => re.test(sinElDato)).map(String).join(" "), "");
-  ok("El único porcentaje de la página es el dato de mercado aprobado, y lleva su fuente", (texto.match(/\d+ ?%/g) || []).every((x) => x === "47 %") && /EY, Future Consumer Index 2025, Colombia\./.test(texto), (texto.match(/\d+ ?%/g) || []).join(" "));
+  ok("Los únicos porcentajes de la página son el dato de mercado aprobado, con su fuente, y \"100 % con IA\"", (sinElDato.match(/\d+ ?%/g) || []).length === 0 && /47 %/.test(texto) && /EY, Future Consumer Index 2025, Colombia\./.test(texto), [...new Set(texto.match(/\d+ ?%( con IA)?/gi) || [])].join(" · "));
   await page.close();
 
   await navegador.close(); servidor.close();

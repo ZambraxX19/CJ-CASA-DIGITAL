@@ -79,6 +79,8 @@
 <symbol id="i-historia" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="3"/><circle cx="12" cy="12" r="2.4"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.6v12.8L19 12z"/></symbol>
 <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+<symbol id="i-personas" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c0-3.3 2.6-5.4 6-5.4s6 2.1 6 5.4"/><circle cx="17.2" cy="9.4" r="2.4"/><path d="M17 14.4c2.5.2 4.2 1.9 4.2 4.6"/></symbol>
+<symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.2 15.2L20.5 20.5"/></symbol>
 </svg>
 
 <a class="salto" href="#principal">Saltar al contenido</a>
@@ -221,11 +223,11 @@
     <div class="met-red">
       <div>
         <ol class="met">
-          <li class="rev pc"><span class="n" aria-hidden="true">1</span><h3>Plan del mes</h3><p>Definimos el mensaje, los temas y el calendario.</p></li>
+          <li class="rev pc"><span class="n" aria-hidden="true">1</span><h3>Estrategia del mes</h3><p>Definimos a qué personas quieres llegar, estudiamos a tu competencia y armamos el mensaje, los temas y el calendario.</p></li>
           <li class="rev"><span class="n" aria-hidden="true">2</span><h3>Guiones</h3><p>Cada video y cada texto, escritos antes de grabar.</p></li>
           <li class="rev dia"><span class="n" aria-hidden="true">3</span><h3>El Día</h3><p>Grabamos todo en una jornada, con dirección, micrófonos, trípodes y luces PRO. Tú pones la cara.</p></li>
           <li class="rev"><span class="n" aria-hidden="true">4</span><h3>Entrega</h3><p>Cada pieza editada o diseñada, con su portada y su descripción.</p></li>
-          <li class="rev pc"><span class="n" aria-hidden="true">5</span><h3>Publicación y pauta</h3><p>Publicamos, respondemos y ponemos una campaña con tu mejor contenido del mes.</p></li>
+          <li class="rev pc"><span class="n" aria-hidden="true">5</span><h3>Publicación y pauta</h3><p>Publicamos, respondemos y ponemos pauta. Con lo que funcionó este mes, ajustamos el siguiente.</p></li>
         </ol>
         <p class="met-pie rev"><i aria-hidden="true"></i>Los pasos 1 y 5 vienen en el plan completo.</p>
       </div>
@@ -326,14 +328,85 @@
   </div>
 </section>
 
-<!-- Videos: los tres horizontales. (El vertical de la primera pantalla no se repite aquí: pedido del usuario, 2/12/2026.)
-     Lo único que se descarga al cargar es el cuadro de espera de cada uno: el video se pide cuando la persona oprime reproducir
-     (preload="none"), y al reproducir uno se pausan los demás. Sin JavaScript, con los controles del navegador. -->
+<!-- Lo que nos hace distintos: las tres formas de hacer un video y las muestras hechas con IA. Conserva el ancla #videos-ia (viene de anuncios y de la bio).
+     Arriba, tres clips verticales sin sonido (app.js, "Clips con IA"): se mueven de a uno cuando están a la vista, con un botón para pausarlos; no arrancan
+     solos con "menos movimiento" ni con ahorro de datos, y su video no se pide antes de eso. Abajo, los tres cortos con sonido: al cargar solo se pide el cuadro
+     de espera de cada uno (preload="none"), y al reproducir uno se pausan los demás. Sin JavaScript, todos con los controles del navegador.
+     De los productos que salen en los videos se dice qué son, nunca de quién son. -->
 <section class="sec sec-m t-oscuro" id="videos-ia">
   <div class="caja">
-    <p class="etq rev"><span class="raya"></span>Videos</p>
-    <h2 class="tit t-h3 rev">Así se ven los videos que hacemos</h2>
-    <p class="cuerpo rev">Estos están hechos con IA: nadie los grabó. Los videos donde sales tú se graban en tu día de grabación.</p>
+    <div class="ia-cab2">
+      <p class="etq rev"><span class="raya"></span>Lo que nos hace distintos</p>
+      <h2 class="tit t-h2 rev">Te grabamos, lo hacemos con IA o mezclamos las dos</h2>
+      <p class="cuerpo cuerpo-g rev">La gente le cree a una persona, y por eso te grabamos. Pero un día de grabación tiene un límite: lo que alcanzas a grabar y lo que hay en tu local. Con IA, tu contenido ya no depende solo de ese día.</p>
+    </div>
+    <ul class="formas">
+      <li class="forma rev">
+        <p class="forma-ic" aria-hidden="true"><span><svg class="ic"><use href="#i-camara"/></svg></span></p>
+        <h3>Grabado contigo</h3>
+        <dl>
+          <div><dt>Qué es</dt><dd>Sales tú, hablándole a tu cliente.</dd></div>
+          <div><dt>Para qué sirve</dt><dd>Para que te conozcan y sepan quién está detrás del negocio.</dd></div>
+        </dl>
+      </li>
+      <li class="forma rev">
+        <p class="forma-ic" aria-hidden="true"><span><svg class="ic"><use href="#i-camara"/></svg></span><b>+</b><span><svg class="ic"><use href="#i-chispa"/></svg></span></p>
+        <h3>Grabado contigo + IA</h3>
+        <dl>
+          <div><dt>Qué es</dt><dd>Sales tú, y la IA muestra lo que ese día no se pudo grabar: otro lugar, tu producto en otra escena.</dd></div>
+          <div><dt>Para qué sirve</dt><dd>Para mostrar más de lo que cabe en tu local.</dd></div>
+        </dl>
+      </li>
+      <li class="forma ia rev">
+        <p class="forma-ic" aria-hidden="true"><span><svg class="ic"><use href="#i-chispa"/></svg></span></p>
+        <h3>100 % con IA</h3>
+        <dl>
+          <div><dt>Qué es</dt><dd>Nadie graba: lo escribimos y lo producimos con IA.</dd></div>
+          <div><dt>Para qué sirve</dt><dd>Para publicar más videos sin grabar más, y seguir saliendo cuando no puedes grabar.</dd></div>
+        </dl>
+      </li>
+    </ul>
+    <div class="clips-zona" data-clips>
+      <div class="clips-cab rev">
+        <p class="dest">Estos videos se hicieron con IA. Nadie los grabó.</p>
+        <button type="button" class="clips-pausa" hidden><svg class="ic ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic ic-pausa" aria-hidden="true"><use href="#i-pausa"/></svg><span>Reproducir los videos</span></button>
+      </div>
+      <div class="clips tira rev">
+        <figure class="clip">
+          <div class="clip-marco">
+            <video data-clip="selfie" controls muted loop playsinline preload="none" poster="/assets/img/sitio/video-ia-selfie-540v-v1.webp" width="720" height="1280" aria-label="Video hecho con IA, sin sonido: una mujer con gafas de sol habla a la cámara desde un carro, con el mar al fondo.">
+              <source src="/assets/video/cj-ia-selfie-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08"'>
+              <source src="/assets/video/cj-ia-selfie-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f"'>
+            </video>
+            <p class="vid-etq">100 % con IA</p>
+            <button type="button" class="clip-ver" hidden aria-label="Reproducir: Gafas de sol · selfie en un carro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
+          </div>
+          <figcaption>Gafas de sol · selfie en un carro</figcaption>
+        </figure>
+        <figure class="clip">
+          <div class="clip-marco">
+            <video data-clip="producto" controls muted loop playsinline preload="none" poster="/assets/img/sitio/video-ia-producto-540v-v1.webp" width="720" height="1280" aria-label="Video hecho con IA, sin sonido: unas gafas de sol sobre una piedra clara y unas manos que las abren.">
+              <source src="/assets/video/cj-ia-producto-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08"'>
+              <source src="/assets/video/cj-ia-producto-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f"'>
+            </video>
+            <p class="vid-etq">100 % con IA</p>
+            <button type="button" class="clip-ver" hidden aria-label="Reproducir: Gafas de sol · el producto en detalle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
+          </div>
+          <figcaption>Gafas de sol · el producto en detalle</figcaption>
+        </figure>
+        <figure class="clip">
+          <div class="clip-marco">
+            <video data-clip="editorial" controls muted loop playsinline preload="none" poster="/assets/img/sitio/video-ia-editorial-540v-v1.webp" width="720" height="1280" aria-label="Video hecho con IA, sin sonido: una mujer rubia con gafas de sol en una azotea al atardecer, con la ciudad al fondo.">
+              <source src="/assets/video/cj-ia-editorial-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08"'>
+              <source src="/assets/video/cj-ia-editorial-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f"'>
+            </video>
+            <p class="vid-etq">100 % con IA</p>
+            <button type="button" class="clip-ver" hidden aria-label="Reproducir: Gafas de sol · editorial al atardecer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
+          </div>
+          <figcaption>Gafas de sol · editorial al atardecer</figcaption>
+        </figure>
+      </div>
+    </div>
     <div class="vids tira">
       <figure class="vid rev" id="video-nieve">
         <div class="vid-marco">
@@ -342,7 +415,7 @@
             <source src="/assets/video/cj-nieve-720-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
             <a href="/assets/video/cj-nieve-720-v1.mp4">Ver el video (MP4, 1,2 MB)</a>
           </video>
-          <p class="vid-etq">Video con IA</p>
+          <p class="vid-etq">100 % con IA</p>
           <button type="button" class="vid-play" hidden aria-label="Reproducir: Sin cámara y sin equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
         </div>
         <figcaption>
@@ -358,7 +431,7 @@
             <source src="/assets/video/cj-acantilado-720-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
             <a href="/assets/video/cj-acantilado-720-v1.mp4">Ver el video (MP4, 1,7 MB)</a>
           </video>
-          <p class="vid-etq">Video con IA</p>
+          <p class="vid-etq">100 % con IA</p>
           <button type="button" class="vid-play" hidden aria-label="Reproducir: Un corto en un acantilado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
         </div>
         <figcaption>
@@ -374,7 +447,7 @@
             <source src="/assets/video/cj-bunker-720-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
             <a href="/assets/video/cj-bunker-720-v1.mp4">Ver el video (MP4, 3,3 MB)</a>
           </video>
-          <p class="vid-etq">Video con IA</p>
+          <p class="vid-etq">100 % con IA</p>
           <button type="button" class="vid-play" hidden aria-label="Reproducir: Un corto de ciencia ficción"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
         </div>
         <figcaption>
@@ -384,7 +457,13 @@
         </figcaption>
       </figure>
     </div>
-    <a class="btn btn-acido rev" href="/planes/#arma-tu-plan">Súmalos a tu plan <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    <div class="ia-fin rev">
+      <p class="cuerpo cuerpo-g">Con el plan completo, la estrategia del mes decide contigo qué videos se graban y cuáles se hacen con IA. Tú escoges cuántos, desde uno.</p>
+      <div class="via-acc">
+        <a class="btn btn-acido" href="/planes/#arma-tu-plan">Armar mi plan con videos con IA <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <a class="enlace-ir" href="/portafolios/cj-scale-ai.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-portada"/></svg> Ver el PDF de Scale AI</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -406,7 +485,7 @@
           <div class="puntos" role="img" aria-label="Cien puntos: 47 resaltados"><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <p class="dato-n" aria-hidden="true">47 %</p>
         </div>
-        <p class="cuerpo cuerpo-g rev">Casi la mitad de los colombianos descubre productos nuevos ahí: el 47 %. Si este mes no sales, este mes ven a otros.</p>
+        <p class="cuerpo cuerpo-g rev">Casi la mitad de los colombianos descubre productos nuevos ahí: el 47&nbsp;%. Si este mes no sales, este mes ven a otros.</p>
         <p class="fuente rev">EY, Future Consumer Index 2025, Colombia.</p>
       </div>
       <figure class="vid vid-v rev" id="video-fomo">

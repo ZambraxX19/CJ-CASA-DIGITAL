@@ -41,6 +41,11 @@ const CJ_PLAN = {
     promax: { nombre: "Speak Pro Max", precio: 1600000 }
   },
   startContent: { nombre: "Start Content", precio: 1200000 },   // pago único: 3 videos y 1 hecho con IA en 15 días. No entra al cotizador
+  extra: {                  // si la persona quiere más contenido (oferta, 2/12/2026). No entra al cotizador: se dice en las preguntas de /planes/
+    video: 300000,          // un video más, después del día de grabación
+    videoConIA: 500000,     // ese video, hecho con IA
+    diaDeGrabacion: 500000  // otro día de grabación; los videos de ese día se cobran aparte
+  },
   mensajeGeneral: "Hola, CJ. Vi la página y quiero mi diagnóstico de 15 minutos."
 };
 
@@ -360,7 +365,8 @@ const CJ_PLAN = {
       estrategia: P.estrategia, redAdicional: P.redes.adicional,
       pautaBasica: P.pauta.basica.precio, pautaCompleta: P.pauta.completa.precio,
       videoIA: P.videoConIA,
-      speakPro: P.speak.pro.precio, speakProMax: P.speak.promax.precio, startContent: P.startContent.precio
+      speakPro: P.speak.pro.precio, speakProMax: P.speak.promax.precio, startContent: P.startContent.precio,
+      porContenido: P.porContenido, extraVideo: P.extra.video, extraVideoIA: P.extra.videoConIA, extraDia: P.extra.diaDeGrabacion
     };
     todos("[data-p]").forEach(function (el) { var k = el.getAttribute("data-p"); if (k in mapa) el.textContent = pesos(mapa[k]); });
     todos("[data-plan-solo]").forEach(function (el) { el.textContent = pesos(precioSolo(Number(el.getAttribute("data-plan-solo")))); });
@@ -619,8 +625,80 @@ const CJ_PLAN = {
         var figura = v.closest ? v.closest(".vid") : null;
         if (figura) figura.classList.add("sonando");   // la etiqueta deja de tapar el video
         lista.forEach(function (otro) { if (otro !== v && !otro.paused) otro.pause(); });
+        pararClips();   // un solo video moviéndose a la vez: si suena uno, los clips sin sonido se detienen
         if (!medido) { medido = true; evento("VideoReproducido", { content_name: v.getAttribute("data-video") }, true); }
       });
+    });
+  }
+
+  /* ---------- Clips con IA ----------
+     Tres clips verticales de 4 a 6 segundos, sin sonido (grupo [data-clips], en el inicio y en /planes/). Se mueven de a uno:
+     cuando el grupo está a la vista corre el primero que se ve, al terminar sigue el siguiente, y así en ronda. Si la persona
+     oprime uno, ese se queda repitiéndose. Un botón pausa o reanuda todo el grupo (se mueven solos por más de 5 segundos).
+     No arrancan solos si la persona pidió menos movimiento o ahorro de datos, ni antes de que la página termine de cargar;
+     el video de cada clip no se pide hasta que le toca moverse (y solo si el grupo lleva un momento a la vista). Sin JavaScript quedan la carátula y los controles del navegador.
+     No se miden. */
+  var gruposDeClips = [];
+  function pararClips() { gruposDeClips.forEach(function (g) { g.parar(); }); }
+  function clips() {
+    todos("[data-clips]").forEach(function (zona) {
+      var lista = todos("video[data-clip]", zona), boton = zona.querySelector(".clips-pausa");
+      if (!lista.length || !boton) return;
+      var red = navigator.connection || {};
+      var quiere = !sinMovimiento && !red.saveData;   // si la persona los pausa, no vuelven a arrancar solos
+      var cargada = d.readyState === "complete", fijo = null, actual = null, aLaVista = [], espera = null;
+      function tocar(v) {
+        lista.forEach(function (otro) { if (otro !== v && !otro.paused) otro.pause(); });
+        actual = v;
+        var promesa = v.play(); if (promesa && promesa.catch) promesa.catch(function () {});
+      }
+      function candidatos() { return fijo && aLaVista.indexOf(fijo) > -1 ? [fijo] : lista.filter(function (v) { return aLaVista.indexOf(v) > -1; }); }
+      function seguir() {
+        var c = candidatos();
+        if (!quiere || !cargada || !c.length) { lista.forEach(function (v) { if (!v.paused) v.pause(); }); return; }
+        if (c.indexOf(actual) < 0) actual = c[0];
+        if (actual.paused) tocar(actual);
+      }
+      function pintar() {
+        var anda = lista.some(function (v) { return !v.paused; });
+        boton.classList.toggle("anda", anda);
+        boton.querySelector("span").textContent = anda ? "Pausar los videos" : "Reproducir los videos";
+        lista.forEach(function (v) {
+          var figura = v.closest ? v.closest(".clip") : null, ver = v.parentNode.querySelector(".clip-ver");
+          if (figura) figura.classList.toggle("anda", !v.paused);
+          if (ver) ver.hidden = !v.paused;
+        });
+      }
+      lista.forEach(function (v) {
+        v.controls = false; v.muted = true; v.loop = false;
+        v.addEventListener("play", pintar); v.addEventListener("pause", pintar);
+        v.addEventListener("ended", function () {
+          var c = candidatos(), k = c.indexOf(v);
+          v.currentTime = 0;
+          if (!quiere || !c.length) { pintar(); return; }
+          tocar(c[(k + 1) % c.length]);
+        });
+        var ver = v.parentNode.querySelector(".clip-ver");
+        if (ver) ver.addEventListener("click", function () { fijo = v; quiere = true; cargada = true; tocar(v); });
+      });
+      boton.hidden = false;
+      boton.addEventListener("click", function () {
+        if (lista.some(function (v) { return !v.paused; })) { quiere = false; lista.forEach(function (v) { v.pause(); }); }
+        else { quiere = true; cargada = true; if (!candidatos().length) aLaVista = lista.slice(); seguir(); }
+      });
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (en) { var k = aLaVista.indexOf(en.target); if (en.isIntersecting && k < 0) aLaVista.push(en.target); if (!en.isIntersecting && k > -1) aLaVista.splice(k, 1); });
+          aLaVista.sort(function (a, b) { return lista.indexOf(a) - lista.indexOf(b); });
+          var c = candidatos();
+          if (actual && !actual.paused && c.indexOf(actual) < 0) actual.pause();
+          clearTimeout(espera); espera = setTimeout(seguir, 350);   // quien pasa de largo no alcanza a pedir el video
+        }, { threshold: 0.6 });
+        lista.forEach(function (v) { obs.observe(v); });
+      } else quiere = false;   // sin esa función del navegador no se sabe si están a la vista: quedan para reproducir a mano
+      if (!cargada) window.addEventListener("load", function () { cargada = true; seguir(); });
+      gruposDeClips.push({ parar: function () { quiere = false; lista.forEach(function (v) { if (!v.paused) v.pause(); }); } });
+      pintar();
     });
   }
 
@@ -744,7 +822,7 @@ const CJ_PLAN = {
     try {
       rotulos();
       if (deLaDireccion()) cambio(); else pintar();   // llegar con una cantidad o con Speak ya es armar el plan
-      eventos(); preguntas(); calendario(); videos(); bucle();
+      eventos(); preguntas(); calendario(); videos(); bucle(); clips();
     }
     finally { menu(); pestanas(); movimiento(); anclaExacta(); }
   }

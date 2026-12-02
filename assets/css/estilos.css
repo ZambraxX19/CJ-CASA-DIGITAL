@@ -377,10 +377,6 @@ input:focus-visible + .marca-c, input:focus-visible + .marca-r { outline: 3px so
 .panel { background: var(--panel); border-radius: 16px; padding: 18px; }
 .panel-fila { display: grid; grid-template-columns: 36px 1fr; margin-top: 18px; font-size: .9688rem; line-height: 1.45; color: var(--fg2); }
 .panel-fila .ic { color: var(--ac); margin-top: 1px; }
-.no-incluye { display: grid; grid-template-columns: 44px 1fr; align-items: center; margin-top: 12px; padding: 20px 18px; border-radius: 16px; background: var(--verde); color: #fff; }
-.no-incluye p { font-size: 1.0625rem; line-height: 1.36; font-weight: 700; }
-.no-x { display: flex; align-items: center; color: var(--acido); }
-.no-x .ic { width: 28px; height: 28px; stroke-width: 2.4; }
 
 /* ---------- 10 · 30 días y garantía ---------- */
 .garantia { background: var(--acido); color: var(--verde); border-radius: 22px; padding: 26px 22px 26px; margin-top: 30px; }
@@ -514,9 +510,6 @@ input:focus-visible + .marca-c, input:focus-visible + .marca-r { outline: 3px so
   .areas { grid-template-areas: "cab graf" "txt graf"; grid-template-rows: auto 1fr; row-gap: 0; }
   .areas > .a-cab { grid-area: cab; }
   .areas > .a-graf { grid-area: graf; }
-  .areas > .a-txt { grid-area: txt; align-self: start; }
-  .no-incluye { margin-top: 32px; padding: 24px 22px; }
-  .no-incluye p { font-size: 1.1875rem; }
 
   .cot-cab { margin-bottom: 44px; }
   .cot { grid-template-columns: minmax(0, 1fr) 408px; gap: 24px; align-items: start; }
@@ -828,7 +821,6 @@ picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .busca.destacada .busca-ir { grid-column: 1; }
 
 /* ---------- Videos con IA ---------- */
-#videos-ia .cuerpo { margin-top: 12px; max-width: 34em; }
 .vids { display: grid; gap: 26px; margin: 28px 0 30px; }
 .vid-marco { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--panel); }
 .vid-marco:focus-within { outline: 3px solid var(--acido); outline-offset: 3px; }   /* el foco de los controles del navegador, a la vista */
@@ -995,7 +987,6 @@ picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
                     font-family: var(--texto); font-size: 1rem; font-weight: 700; box-shadow: 0 0 0 5px rgba(1,18,11,.6); }
 .vid-play.vid-ver svg { width: 22px; height: 22px; margin: 0; }
 .vid-play.vid-ver:hover { transform: translateY(-2px); }
-#videos-ia .vids { margin-top: 34px; }
 
 /* ---------- Inicio · garantía, y por qué no dejarlo para después ---------- */
 .gar-ancha { margin-top: 0; }
@@ -1040,7 +1031,10 @@ picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .honesta li::before { content: counter(h); font-family: var(--titulos); font-style: normal; font-size: 1.375rem; color: var(--ac); }
 .honesta li.fin { color: var(--ac); }
 .hon-sub { margin-top: 12px; max-width: 30em; }
-.hon-remate { margin-top: 22px; max-width: 30em; font-weight: 700; color: var(--fg); }
+.hon-remate { margin-top: 12px; max-width: 30em; font-weight: 700; color: var(--fg); }
+.hon-pie { color: var(--ac); max-width: 14em; }
+.hon-met .hon-pie { margin-bottom: 30px; }
+.hon-red .hon-pie { margin-top: 36px; }
 .hon-met { margin-top: 52px; }
 .hon-met h3.tit { font-size: clamp(1.6rem, 7vw, 2.25rem); line-height: 1.2; }
 .franja-met { display: grid; gap: 8px; margin-top: 18px; }
@@ -1077,7 +1071,7 @@ picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Planes · video con IA, con las tres muestras ---------- */
 .via-cab .cuerpo { margin-top: 12px; max-width: 34em; }
-#video-ia .vids { margin: 26px 0 16px; }
+#video-ia .vids { margin-block: 26px 16px; }
 .via-pie { display: grid; gap: 22px; margin-top: 22px; }
 .claras li { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; padding: 11px 0; border-top: 1.5px solid var(--linea); font-size: 1.0313rem; font-weight: 600; line-height: 1.35; }
 .claras li:last-child { border-bottom: 1.5px solid var(--linea); }
@@ -1217,7 +1211,6 @@ picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .met-parte .dest { font-size: clamp(2rem, 2.9vw, 2.6rem); }
   .met-parte .btn { margin-top: 28px; }
 
-  #videos-ia .vids { margin-top: 56px; }
   .fomo { grid-template-columns: minmax(0, 1fr) 290px; gap: 96px; margin-top: 96px; }
   .gar-ancha { display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; align-items: start; }
   .gar-ancha .dest { margin: 0; }
@@ -1245,7 +1238,7 @@ picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .quien thead th { font-size: .8125rem; }
   .quien-fin { margin-top: 36px; }
   .via-red { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: end; }
-  #video-ia .vids { margin: 44px 0 20px; }
+  #video-ia .vids { margin-block: 44px 20px; }
   .via-pie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: start; margin-top: 36px; }
   .via-acc { flex-direction: column; align-items: flex-start; }
   .cuenta-red { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; margin-top: 24px; }
@@ -1276,4 +1269,103 @@ picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .dato { gap: 12px; }
   .puntos { grid-template-columns: repeat(10, 9px); gap: 3px; }
   .puntos i { width: 9px; height: 9px; }
+}
+
+/* ==================================================================================================
+   RONDA 2 (2/12/2026): la estrategia del plan completo, las tres formas de hacer un video y los clips con IA
+   ================================================================================================== */
+
+/* ---------- Planes · "Con el plan completo, además": la estrategia, como un recorrido de cuatro pasos ---------- */
+.estr-zona { margin-top: 36px; }
+.estr { --foco: var(--acido); background: var(--verde); color: #fff; border-radius: 24px; padding: 26px 18px 24px; }
+.estr .dest { font-size: clamp(1.9rem, 8.2vw, 2.6rem); }
+.estr-entrada { margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: clamp(1.35rem, 5.8vw, 1.75rem); line-height: 1.18; color: var(--acido); text-wrap: balance; }
+.estr-pasos { position: relative; display: grid; gap: 8px; margin-top: 22px; }
+.estr-pasos::before { content: ""; position: absolute; left: 37px; top: 34px; bottom: 34px; width: 2px; background: rgba(191,254,77,.45); }
+.estr-pasos li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 14px 14px; border-radius: 16px; background: rgba(255,255,255,.07); }
+.estr-ic { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 50%; background: var(--acido); color: var(--verde); display: flex; align-items: center; justify-content: center; }
+.estr-ic .ic { width: 24px; height: 24px; stroke-width: 2; }
+.estr-pasos h4 { align-self: end; font-family: var(--titulos); font-size: 1.375rem; letter-spacing: .04em; line-height: 1.15; text-transform: uppercase; color: var(--acido); }
+.estr-pasos p { align-self: start; font-size: 1rem; line-height: 1.38; color: rgba(255,255,255,.9); margin-top: 2px; }
+.estr-cierre { margin-top: 20px; font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+.estr-nota { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; margin-top: 14px; font-size: .9375rem; line-height: 1.45; color: var(--fg2); }
+.estr-nota .ic { width: 22px; height: 22px; color: var(--ac); margin-top: 1px; }
+
+/* ---------- Las tres formas de hacer un video ---------- */
+.ia-cab2 .cuerpo { margin-top: 14px; max-width: 38em; }
+.formas { display: grid; gap: 10px; margin-top: 26px; }
+.forma { display: flex; flex-direction: column; background: var(--panel); border-radius: 20px; padding: 20px 18px 18px; }
+.forma-ic { display: flex; align-items: center; gap: 6px; color: var(--acido); }
+.forma-ic span { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; }
+.forma-ic .ic { width: 24px; height: 24px; }
+.forma-ic b { font-family: var(--titulos); font-size: 1.5rem; line-height: 1; }
+.forma h3 { margin-top: 14px; font-family: var(--titulos); font-size: 1.625rem; letter-spacing: .03em; line-height: 1.12; text-transform: uppercase; }
+.forma dl { margin-top: 10px; }
+.forma dl div { border-top: 1.5px solid var(--linea); padding: 10px 0 8px; }
+.forma dt { font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--acido); }
+.forma dd { font-size: 1rem; line-height: 1.4; margin-top: 2px; }
+.forma.ia { --linea: rgba(1,18,11,.25); background: var(--acido); color: var(--verde); }
+.forma.ia .forma-ic, .forma.ia dt { color: var(--verde); }
+.forma.ia .forma-ic span { background: var(--verde); color: var(--acido); border-color: var(--verde); }
+
+/* ---------- Clips con IA: verticales, sin sonido. Se mueven de a uno, y hay un botón para pausarlos ---------- */
+.clips-zona { margin-top: 40px; }
+.clips-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.clips-cab .dest { font-size: clamp(1.6rem, 6.8vw, 2.3rem); color: var(--acido); }
+.clips-pausa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 99px; background: rgba(255,255,255,.12); color: #fff; font-family: var(--texto); font-size: .9375rem; font-weight: 700; }
+.clips-pausa[hidden] { display: none; }
+.clips-pausa .ic { width: 20px; height: 20px; stroke-width: 2.4; }
+.clips-pausa .ic-pausa, .clips-pausa.anda .ic-play { display: none; }
+.clips-pausa.anda .ic-pausa { display: block; }
+.clips-pausa:hover { background: rgba(255,255,255,.2); }
+.clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.clip-marco { position: relative; aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: var(--panel); }
+.clip-marco:focus-within { outline: 3px solid var(--acido); outline-offset: 3px; }
+.clip-marco video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.clip.anda .clip-marco { box-shadow: 0 0 0 3px var(--acido); }
+.clip-ver { position: absolute; right: 8px; bottom: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--acido); color: var(--verde); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(1,18,11,.6); }
+.clip-ver[hidden] { display: none; }
+.clip-ver svg { width: 22px; height: 22px; fill: currentColor; margin-left: 2px; }
+.clip-ver:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+.clip figcaption { margin-top: 9px; font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+.ia-fin { margin-top: 30px; }
+.ia-fin .cuerpo { max-width: 34em; }
+.ia-fin .via-acc { margin-top: 18px; }
+#videos-ia .vids { margin-top: 30px; margin-bottom: 0; }
+#video-ia .clips-zona { margin-top: 26px; }
+
+@media (max-width: 759px) {
+  /* En celular los tres clips van en una tira: se mueve el que está a la vista */
+  .clips.tira { display: flex; gap: 12px; margin-inline: -20px; }
+  .clips.tira > * { flex: 0 0 min(60vw, 250px); }
+}
+@media (min-width: 600px) {
+  .estr { padding: 34px 30px 30px; }
+  .formas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) { .clips { max-width: 860px; gap: 18px; } }
+@media (min-width: 1000px) {
+  .estr-zona { margin-top: 72px; }
+  .estr { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px; align-items: center; padding: 56px 56px; border-radius: 32px; }
+  .estr .dest { font-size: clamp(2.6rem, 3.8vw, 3.4rem); }
+  .estr-entrada { margin-top: 12px; font-size: 2rem; }
+  .estr-cierre { margin-top: 28px; font-size: 1.3125rem; }
+  .estr-pasos { margin-top: 0; gap: 10px; }
+  .estr-pasos::before { left: 46px; }
+  .estr-pasos li { grid-template-columns: 52px minmax(0, 1fr); column-gap: 20px; padding: 18px 22px; }
+  .estr-ic { width: 52px; height: 52px; }
+  .estr-pasos h4 { font-size: 1.75rem; }
+  .estr-pasos p { font-size: 1.125rem; }
+  .estr-nota { margin-top: 18px; font-size: 1rem; }
+  .formas { gap: 16px; margin-top: 40px; }
+  .forma { padding: 28px 26px 22px; }
+  .forma h3 { font-size: 2rem; margin-top: 18px; }
+  .forma dd { font-size: 1.0625rem; }
+  .clips-zona { margin-top: 72px; }
+  .clips { margin-top: 22px; gap: 24px; }
+  .clip-marco { border-radius: 20px; }
+  .clip figcaption { font-size: 1.0625rem; margin-top: 12px; }
+  #videos-ia .vids { margin-top: 48px; }
+  .ia-fin { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; align-items: center; margin-top: 56px; }
+  .ia-fin .via-acc { margin-top: 0; }
 }
