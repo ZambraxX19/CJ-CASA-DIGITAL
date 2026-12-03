@@ -21,7 +21,7 @@ from PIL import Image
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 VERSION = "v1"
-VERSION_PORTADAS = "v3"   # v2: portafolios versión 5 (2/12/2026); v3: los mismos, con la estrategia, las tres formas de video y sin lo que "no garantizamos" (2/12/2026)
+VERSION_PORTADAS = "v4"   # v4: portafolios versión 5, ronda 3 (3 de diciembre de 2026)
 DIR_IMG, DIR_PORTADAS, DIR_VIDEO = RAIZ / "assets/img/sitio", RAIZ / "assets/img/portadas", RAIZ / "assets/video"
 
 # Calidad de partida y piso. Si un archivo pasa su tope, se baja de 5 en 5 hasta el piso.
