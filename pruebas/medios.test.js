@@ -15,9 +15,9 @@ const TOPE_ARCHIVO = { 480: { avif: 15, webp: 25 }, 800: { avif: 40, webp: 60 },
 const TOPE_VIDEO_MB = { webm: 2.5, mp4: 4 };
 // El de /planes/ en celular subió de 140 a 260 en diciembre de 2026: ahora trae los cuadros de espera de los tres cortos y de los tres clips con IA.
 // El de /planes/ en escritorio subió de 230 a 290 por lo mismo (seis cuadros de espera).
-// Los clips con IA (con sonido, de 5 a 10 s) se piden, como los demás, solo cuando la persona los reproduce; tienen su tope (TOPE_CLIP_KB).
+// Los clips con IA (con sonido, de 5 a 8 s) se piden, como los demás, solo cuando la persona los reproduce; tienen su tope (TOPE_CLIP_KB).
 const TOPE_CLIP_KB = { webm: 1300, mp4: 1500 };   // el más largo dura 10 s y lleva voces
-const ES_CLIP = /^\/assets\/video\/cj-ia-(pareja|producto|lago)-720v-v1\.webm$/;
+const ES_CLIP = /^\/assets\/video\/cj-ia-(tigre|producto|lago)-720v-v1\.webm$/;
 // El del inicio no cuenta el bucle mudo de la primera pantalla, que se pide después de cargar y tiene su propio tope (TOPE_BUCLE_KB).
 const TOPE_BUCLE_KB = { webm: 650, mp4: 1024 };
 const TOPE_PAGINA = { celular: { "/": 450, "/planes/": 260, "/contenido-con-ia/": 300, "/como-funciona/": 300, "/otros-servicios/": 250, "/portafolios/": 200 },
@@ -221,7 +221,7 @@ const transferido = (ruta) => { const f = enDisco(ruta); if (!fs.existsSync(f)) 
     const comun = (x) => x.preload === "none" && x.inline && !x.auto && x.fuentes === "webm:video/webm+sonido,mp4:video/mp4+sonido" && x.nombre && x.desc && !x.descALaVista && !x.meta && x.respaldo && x.botonVisible;
     const horizontal = (x) => !x.vertical && comun(x) && /video-\w+-960-v1\.webp$/.test(x.poster) && x.w === "1280" && x.h === "720" && x.boton === "Reproducir: " + x.nombre && x.aLaVista === x.nombre && !x.bucle;
     const vertical = (x) => x.vertical && comun(x) && /video-[\w-]+-540v-v1\.webp$/.test(x.poster) && x.w === "720" && x.h === "1280" && x.boton === "Ver el video: " + x.nombre && Math.abs(Number(x.caja.split("×")[1]) / Number(x.caja.split("×")[0]) - 16 / 9) < 0.02;
-    const CLIPS = "ia-pareja:100 % con IA:Una pareja en selfie | ia-producto:100 % con IA:El producto, de cerca | ia-lago:100 % con IA:Editorial junto al lago";
+    const CLIPS = "ia-tigre:100 % con IA:Una modelo y un tigre | ia-producto:100 % con IA:El producto, de cerca | ia-lago:100 % con IA:Editorial junto al lago";
     const lista = (v) => v.map((x) => x.id + ":" + x.etiqueta + ":" + x.aLaVista).join(" | ");
     await page.goto(BASE + "/planes/", { waitUntil: "networkidle" });
     igual("Enlace del cotizador a las muestras: baja a ellas en la misma página (el plan armado no se pierde)", await page.locator(".ia-nota a").evaluate((a) => a.innerText + " → " + a.getAttribute("href") + " [" + a.target + "] " + !!document.querySelector(a.getAttribute("href") + " video")), "Mira cómo se ven → #video-ia [] true");
@@ -241,19 +241,19 @@ const transferido = (ruta) => { const f = enDisco(ruta); if (!fs.existsSync(f)) 
     await page.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 300) { window.scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 50)); } }); await page.waitForTimeout(800);
     igual("Antes de reproducir: cero peticiones de video en /planes/, /como-funciona/ y el inicio (con los cuadros de espera ya recorridos)", video.join(" "), "");
     const anda = async (id) => { for (let i = 0; i < 40; i++) { const t = await page.evaluate((id) => { const x = document.querySelector('video[data-video="' + id + '"]'); return x.paused ? -1 : x.currentTime; }, id); if (t > 0.4) return t; await page.waitForTimeout(250); } return 0; };
-    await page.locator("#video-ia-pareja .vid-play").evaluate((b) => { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); });
-    const t0 = await anda("ia-pareja");
-    ok("Un video de producto reproduce con sonido al tocarlo: el botón y la ficha desaparecen y quedan los controles del navegador", t0 > 0.4 && (await page.evaluate(() => { const x = document.querySelector('video[data-video="ia-pareja"]'); return !x.muted && x.volume > 0 && x.controls && x.parentElement.querySelector(".vid-play").hidden && getComputedStyle(x.parentElement.querySelector(".vid-etq")).display === "none"; })), "segundo " + t0);
-    igual("Después de reproducir: una sola fuente pedida", [...new Set(video)].join(" "), "/assets/video/cj-ia-pareja-720v-v1.webm");
+    await page.locator("#video-ia-tigre .vid-play").evaluate((b) => { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); });
+    const t0 = await anda("ia-tigre");
+    ok("Un video de producto reproduce con sonido al tocarlo: el botón y la ficha desaparecen y quedan los controles del navegador", t0 > 0.4 && (await page.evaluate(() => { const x = document.querySelector('video[data-video="ia-tigre"]'); return !x.muted && x.volume > 0 && x.controls && x.parentElement.querySelector(".vid-play").hidden && getComputedStyle(x.parentElement.querySelector(".vid-etq")).display === "none"; })), "segundo " + t0);
+    igual("Después de reproducir: una sola fuente pedida", [...new Set(video)].join(" "), "/assets/video/cj-ia-tigre-720v-v1.webm");
     await page.locator("#video-ia-lago .vid-play").evaluate((b) => { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); });
     const t1 = await anda("ia-lago");
-    ok("Uno a la vez: al reproducir otro, el primero se pausa", t1 > 0.4 && (await page.evaluate(() => document.querySelector('video[data-video="ia-pareja"]').paused)), "segundo " + t1);
+    ok("Uno a la vez: al reproducir otro, el primero se pausa", t1 > 0.4 && (await page.evaluate(() => document.querySelector('video[data-video="ia-tigre"]').paused)), "segundo " + t1);
     await page.waitForTimeout(6500);
     ok("El clip de música sigue andando después de sus 5 segundos (se repite)", await page.evaluate(() => !document.querySelector('video[data-video="ia-lago"]').paused));
     await page.locator("#video-fomo .vid-play").evaluate((b) => { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); });
     const t4 = await anda("fomo");
     igual("Un solo video sonando a la vez en toda la página", (await page.evaluate(() => [...document.querySelectorAll("video[data-video]")].filter((x) => !x.paused).map((x) => x.dataset.video))).join(" ") + (t4 > 0.4 ? "" : " (no arrancó)"), "fomo");
-    igual("Medición: VideoReproducido una sola vez por video, con su nombre", (await page.evaluate(() => window.dataLayer.filter((e) => e.event === "VideoReproducido").map((e) => e.content_name))).join(" "), "ia-pareja ia-lago fomo");
+    igual("Medición: VideoReproducido una sola vez por video, con su nombre", (await page.evaluate(() => window.dataLayer.filter((e) => e.event === "VideoReproducido").map((e) => e.content_name))).join(" "), "ia-tigre ia-lago fomo");
     igual("Los eventos de siempre no cambiaron en el inicio", (await page.evaluate(() => window.dataLayer.filter((e) => e.event !== "VideoReproducido").map((e) => e.event))).join(" "), "PageView");
     ok("El pie dice que las imágenes y los videos están hechos con IA", (await page.locator(".pie-ia").innerText()).trim() === "Las imágenes y los videos de este sitio los hicimos con IA.");
 
@@ -283,9 +283,9 @@ const transferido = (ruta) => { const f = enDisco(ruta); if (!fs.existsSync(f)) 
       return { d: Math.round(d * 10) / 10, brillo: Math.round(s / (64 * 36 * 3)) }; });
     ok("El búnker dura 22,9 s (cortado antes de \"comenta IA y te explico\") y cierra en negro", dur.d === 22.9 && dur.brillo < 12, JSON.stringify(dur));
     // Los archivos de los clips traen pista de sonido de verdad (no solo lo dice el HTML)
-    const conPista = await page.evaluate(async () => { const salida = {}; for (const n of ["pareja", "producto", "lago"]) { const x = document.createElement("video"); x.muted = true; x.preload = "auto"; x.src = "/assets/video/cj-ia-" + n + "-720v-v1.webm"; document.body.appendChild(x);
+    const conPista = await page.evaluate(async () => { const salida = {}; for (const n of ["tigre", "producto", "lago"]) { const x = document.createElement("video"); x.muted = true; x.preload = "auto"; x.src = "/assets/video/cj-ia-" + n + "-720v-v1.webm"; document.body.appendChild(x);
       try { await x.play(); await new Promise((r) => setTimeout(r, 700)); } catch (e) {} salida[n] = x.webkitAudioDecodedByteCount > 0 ? Math.round(x.duration * 10) / 10 : 0; x.pause(); x.remove(); } return salida; });
-    ok("Los tres clips traen pista de sonido y duran lo que deben (10,1 · 5,4 · 5,4 s)", conPista.pareja >= 10 && conPista.pareja <= 10.3 && Math.abs(conPista.producto - 5.4) <= 0.1 && Math.abs(conPista.lago - 5.4) <= 0.1, JSON.stringify(conPista));
+    ok("Los tres clips traen pista de sonido y duran lo que deben (7,7 · 5,4 · 5,4 s)", conPista.tigre >= 7.5 && conPista.tigre <= 7.9 && Math.abs(conPista.producto - 5.4) <= 0.1 && Math.abs(conPista.lago - 5.4) <= 0.1, JSON.stringify(conPista));
     igual("Videos: sin errores de consola", errores.join(" | "), "");
     await ctx.close();
   }
@@ -299,7 +299,7 @@ const transferido = (ruta) => { const f = enDisco(ruta); if (!fs.existsSync(f)) 
     const paradas = [];
     for (let i = 0; i < 7; i++) { await page.keyboard.press("Tab"); paradas.push(await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(), c = getComputedStyle(e), f = document.querySelector(".wa-flota.ver"), fr = f ? f.getBoundingClientRect() : null;
       return { q: e.getAttribute("aria-label") || e.textContent.replace(/\s+/g, " ").trim().slice(0, 40), foco: c.outlineStyle !== "none" && parseFloat(c.outlineWidth) >= 2, libre: r.top >= 64 && r.bottom <= innerHeight && !(fr && r.bottom > fr.top && r.right > fr.left && r.left < fr.right) }; })); }
-    igual("Con teclado, después de la cabecera: los tres videos de producto, los tres cortos y el botón del plan, sin pasar por controles ocultos", paradas.map((p) => p.q).join(" | "), "Ver el video: Una pareja en selfie | Ver el video: El producto, de cerca | Ver el video: Editorial junto al lago | Reproducir: Sin cámara y sin equipo | Reproducir: Un corto en un acantilado | Reproducir: Un corto de ciencia ficción | Armar mi plan con videos con IA");
+    igual("Con teclado, después de la cabecera: los tres videos de producto, los tres cortos y el botón del plan, sin pasar por controles ocultos", paradas.map((p) => p.q).join(" | "), "Ver el video: Una modelo y un tigre | Ver el video: El producto, de cerca | Ver el video: Editorial junto al lago | Reproducir: Sin cámara y sin equipo | Reproducir: Un corto en un acantilado | Reproducir: Un corto de ciencia ficción | Armar mi plan con videos con IA");
     ok("…cada uno muestra el foco y nada fijo lo tapa", paradas.every((p) => p.foco && p.libre), JSON.stringify(paradas.filter((p) => !p.foco || !p.libre)));
     await page.locator('#video-bunker .vid-play').focus(); await page.keyboard.press("Enter"); await page.waitForTimeout(1500);
     ok("Enter en el botón reproduce", await page.evaluate(() => !document.querySelector('video[data-video="bunker"]').paused));

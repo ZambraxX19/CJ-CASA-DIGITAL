@@ -115,7 +115,7 @@ si cambia un precio, hay que volver a sacarlos.
   | El mismo, con sonido | `cj-hero-720v-v1` | 9:16, 720 × 1280 | Inicio, primera pantalla, al oprimir "Sonido" | (el mismo cuadro) |
   | Reel "Un día de grabación" | `cj-undia-720v-v1` | 9:16, 720 × 1280 | Inicio, `#metodo`, y cabecera de `/como-funciona/` | Así trabajamos |
   | Reel de por qué no dejarlo para después | `cj-fomo-720v-v1` | 9:16, 720 × 1280 | Inicio, `#por-que-ahora` | Por qué no dejarlo para después |
-  | Videos de producto con IA: pareja, producto y lago | `cj-ia-<nombre>-720v-v1` | 9:16, 720 × 1280, con sonido, de 5 a 10 s | Inicio, `/planes/` y `/contenido-con-ia/` | 100 % con IA · Una pareja en selfie / El producto, de cerca / Editorial junto al lago |
+  | Videos de producto con IA: tigre, producto y lago | `cj-ia-<nombre>-720v-v1` | 9:16, 720 × 1280, con sonido, de 5 a 8 s | Inicio, `/planes/` y `/contenido-con-ia/` | 100 % con IA · Una modelo y un tigre / El producto, de cerca / Editorial junto al lago |
   | Nieve, acantilado y búnker | `cj-<nombre>-720-v1` | 16:9, 1280 × 720 | `/contenido-con-ia/`, `#escenas` | 100 % con IA · su título |
 
   Las carátulas de los verticales son `video-<nombre>-540v-v1.webp` (el `.jpg` queda de respaldo, sin usar) y las de los

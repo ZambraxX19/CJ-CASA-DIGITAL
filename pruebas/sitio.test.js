@@ -389,7 +389,7 @@ function vigilar(page) {
     const ajeno = /para un cliente|para una marca|de un cliente|de una marca|nuestro cliente|trabajamos con|hemos trabajado/i, deQuien = [];
     for (const ruta of TODAS) { const m = leer(ruta).match(ajeno); if (m) deQuien.push(ruta + " «" + m[0] + "»"); }
     igual("Ninguna página dice de quién son los productos de los videos ni nombra clientes", deQuien.join(" | "), "");
-    igual("Los archivos de los clips con IA tienen nombres neutros", fs.readdirSync(path.join(RAIZ, "assets/video")).filter((f) => /^cj-ia-/.test(f)).sort().join(" "), "cj-ia-lago-720v-v1.mp4 cj-ia-lago-720v-v1.webm cj-ia-pareja-720v-v1.mp4 cj-ia-pareja-720v-v1.webm cj-ia-producto-720v-v1.mp4 cj-ia-producto-720v-v1.webm");
+    igual("Los archivos de los clips con IA tienen nombres neutros", fs.readdirSync(path.join(RAIZ, "assets/video")).filter((f) => /^cj-ia-/.test(f)).sort().join(" "), "cj-ia-lago-720v-v1.mp4 cj-ia-lago-720v-v1.webm cj-ia-producto-720v-v1.mp4 cj-ia-producto-720v-v1.webm cj-ia-tigre-720v-v1.mp4 cj-ia-tigre-720v-v1.webm");
     ok("Lo que sí se garantiza sigue dicho en el inicio, en /planes/ y en /como-funciona/", /Eso lo garantizamos\./.test(leer("/")) && ["/planes/", "/como-funciona/"].every((r) => /Garantizamos el número de piezas y la fecha de entrega\./.test(leer(r))));
     // Calendarios: las publicaciones van repartidas por el mes. Ninguno repite los mismos días dos semanas seguidas, ni deja las marcas en dos o tres columnas.
     const semanas = (html, desde) => { const t = html.slice(html.indexOf(desde)); const celdas = [...t.slice(0, t.indexOf("</div>")).matchAll(/<i( class="([pg])")?[^>]*>(<svg.*?<\/svg>)?<\/i>/g)].map((m) => m[2] || ""); return [0, 1, 2, 3].map((s) => celdas.slice(s * 7, s * 7 + 7)); };
@@ -461,6 +461,9 @@ function vigilar(page) {
         for (let i = 0; i < 9; i++) clic("#ia-mas"); clic("[data-interes]"); clic('input[name="speak"][value="promax"]'); clic(".faq-b"); });
       if (ruta === "/planes/") await page.evaluate(() => document.querySelectorAll("#cal .cal-red button:not(.p):not(.g)").forEach((b, k) => { if (k < 7) b.click(); }));
       if (ancho < 1000) { await page.evaluate(() => document.getElementById("menu-btn").click()); await page.waitForTimeout(150); const m = await page.evaluate(() => { const p = document.getElementById("menu"); return p.scrollWidth > p.clientWidth + 1 ? "menú" : ""; }); if (m) malos.push(ruta + " " + m); await page.evaluate(() => document.getElementById("menu-btn").click()); }
+      // Con todo ya revelado: un .rev sin revelar tiene transform y contiene a sus hijos absolutos; al revelarse deja de hacerlo.
+      // Así se escapó un texto .sr dentro de una tira y ensanchó la página en el celular (3/12/2026).
+      await page.evaluate(() => document.querySelectorAll(".rev").forEach((e) => e.classList.add("visto")));
       await page.waitForTimeout(500);
       const r = await page.evaluate(() => {
         const vista = document.documentElement.clientWidth, fuera = [];

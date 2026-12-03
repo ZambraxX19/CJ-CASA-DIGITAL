@@ -77,13 +77,14 @@ TOPE_BUCLE_KB = {"webm": 650, "mp4": 1024}
 # nombre: (recorte ya revisado, carátula). La fuente de cada uno es un recorte en H.264 con AAC a 720 × 1280, ya cortado en el tramo que se
 # revisó cuadro por cuadro y se escuchó (ni en la imagen ni en el sonido se nombra de quién es el producto). El MP4 se publica tal cual
 # (sin volver a comprimir, sin metadatos) y el WebM (AV1 con Opus) se saca de él.
-#   pareja:   generación directa (hf_20260929_011800_…), de 0,00 a 10,10 s, toma completa; el sonido es el que trajo el video (dos voces y ambiente).
+#   tigre:    una pieza propia de CJ (una modelo con gafas y un cachorro de tigre; cierra con el logo), completa, 7,7 s, con su sonido.
+#             Reemplazó al clip de la pareja en selfie por pedido del usuario (3/12/2026).
 #   producto: generación directa (hf_20260929_003132_…), de 0,333 a 5,75 s; el sonido original se quitó y lleva música propia.
 #   lago:     un reel editorial ya montado, en tres tramos (0,000–0,967 s, 2,000–3,500 s y 7,500–10,433 s) y con recorte; lleva música propia.
 # El detalle (archivos originales, niveles de sonido y por qué estos tres) está en el informe de selección del repo del equipo
 # (clientes/cj-casa-digital/web/). Regla: los nombres de archivo dicen qué se ve, nunca de quién es el producto.
 CLIPS_IA = {
-    "pareja":   ("01-pareja-selfie_720x1280.mp4", "01-pareja-selfie_720x1280_caratula.jpg"),
+    "tigre":    ("04-modelo-y-tigre_720x1280.mp4", "04-modelo-y-tigre_720x1280_caratula.jpg"),
     "producto": ("02-producto-en-manos_720x1280.mp4", "02-producto-en-manos_720x1280_caratula.jpg"),
     "lago":     ("03-editorial-lago_720x1280.mp4", "03-editorial-lago_720x1280_caratula.jpg"),
 }
