@@ -461,7 +461,7 @@ const CJ_PLAN = {
     });
   }
 
-  /* ---------- Calendario del inicio: cada día es un botón ----------
+  /* ---------- Calendario: cada día es un botón (está en /planes/, antes de los tres planes) ----------
      La persona marca los días en que quiere publicar (de `minimo` a `maximo`) y ve cuánto vale ese mes en solo
      contenidos. "Armar este plan" es un enlace a /planes/ que lleva esa cantidad en la dirección
      (?contenidos=10) y el cotizador la lee al cargar. Sin JavaScript queda la imagen del mes. */
@@ -625,109 +625,64 @@ const CJ_PLAN = {
         var figura = v.closest ? v.closest(".vid") : null;
         if (figura) figura.classList.add("sonando");   // la etiqueta deja de tapar el video
         lista.forEach(function (otro) { if (otro !== v && !otro.paused) otro.pause(); });
-        pararClips();   // un solo video moviéndose a la vez: si suena uno, los clips sin sonido se detienen
+        heroAMudo();    // si el de la primera pantalla estaba sonando, vuelve a su bucle mudo
         if (!medido) { medido = true; evento("VideoReproducido", { content_name: v.getAttribute("data-video") }, true); }
       });
     });
   }
 
-  /* ---------- Clips con IA ----------
-     Tres clips verticales de 4 a 6 segundos, sin sonido (grupo [data-clips], en el inicio y en /planes/). Se mueven de a uno:
-     cuando el grupo está a la vista corre el primero que se ve, al terminar sigue el siguiente, y así en ronda. Si la persona
-     oprime uno, ese se queda repitiéndose. Un botón pausa o reanuda todo el grupo (se mueven solos por más de 5 segundos).
-     No arrancan solos si la persona pidió menos movimiento o ahorro de datos, ni antes de que la página termine de cargar;
-     el video de cada clip no se pide hasta que le toca moverse (y solo si el grupo lleva un momento a la vista). Sin JavaScript quedan la carátula y los controles del navegador.
-     No se miden. */
-  var gruposDeClips = [];
-  function pararClips() { gruposDeClips.forEach(function (g) { g.parar(); }); }
-  function clips() {
-    todos("[data-clips]").forEach(function (zona) {
-      var lista = todos("video[data-clip]", zona), boton = zona.querySelector(".clips-pausa");
-      if (!lista.length || !boton) return;
-      var red = navigator.connection || {};
-      var quiere = !sinMovimiento && !red.saveData;   // si la persona los pausa, no vuelven a arrancar solos
-      var cargada = d.readyState === "complete", fijo = null, actual = null, aLaVista = [], espera = null;
-      function tocar(v) {
-        lista.forEach(function (otro) { if (otro !== v && !otro.paused) otro.pause(); });
-        actual = v;
-        var promesa = v.play(); if (promesa && promesa.catch) promesa.catch(function () {});
-      }
-      function candidatos() { return fijo && aLaVista.indexOf(fijo) > -1 ? [fijo] : lista.filter(function (v) { return aLaVista.indexOf(v) > -1; }); }
-      function seguir() {
-        var c = candidatos();
-        if (!quiere || !cargada || !c.length) { lista.forEach(function (v) { if (!v.paused) v.pause(); }); return; }
-        if (c.indexOf(actual) < 0) actual = c[0];
-        if (actual.paused) tocar(actual);
-      }
-      function pintar() {
-        var anda = lista.some(function (v) { return !v.paused; });
-        boton.classList.toggle("anda", anda);
-        boton.querySelector("span").textContent = anda ? "Pausar los videos" : "Reproducir los videos";
-        lista.forEach(function (v) {
-          var figura = v.closest ? v.closest(".clip") : null, ver = v.parentNode.querySelector(".clip-ver");
-          if (figura) figura.classList.toggle("anda", !v.paused);
-          if (ver) ver.hidden = !v.paused;
-        });
-      }
-      lista.forEach(function (v) {
-        v.controls = false; v.muted = true; v.loop = false;
-        v.addEventListener("play", pintar); v.addEventListener("pause", pintar);
-        v.addEventListener("ended", function () {
-          var c = candidatos(), k = c.indexOf(v);
-          v.currentTime = 0;
-          if (!quiere || !c.length) { pintar(); return; }
-          tocar(c[(k + 1) % c.length]);
-        });
-        var ver = v.parentNode.querySelector(".clip-ver");
-        if (ver) ver.addEventListener("click", function () { fijo = v; quiere = true; cargada = true; tocar(v); });
-      });
-      boton.hidden = false;
-      boton.addEventListener("click", function () {
-        if (lista.some(function (v) { return !v.paused; })) { quiere = false; lista.forEach(function (v) { v.pause(); }); }
-        else { quiere = true; cargada = true; if (!candidatos().length) aLaVista = lista.slice(); seguir(); }
-      });
-      if ("IntersectionObserver" in window) {
-        var obs = new IntersectionObserver(function (entradas) {
-          entradas.forEach(function (en) { var k = aLaVista.indexOf(en.target); if (en.isIntersecting && k < 0) aLaVista.push(en.target); if (!en.isIntersecting && k > -1) aLaVista.splice(k, 1); });
-          aLaVista.sort(function (a, b) { return lista.indexOf(a) - lista.indexOf(b); });
-          var c = candidatos();
-          if (actual && !actual.paused && c.indexOf(actual) < 0) actual.pause();
-          clearTimeout(espera); espera = setTimeout(seguir, 350);   // quien pasa de largo no alcanza a pedir el video
-        }, { threshold: 0.6 });
-        lista.forEach(function (v) { obs.observe(v); });
-      } else quiere = false;   // sin esa función del navegador no se sabe si están a la vista: quedan para reproducir a mano
-      if (!cargada) window.addEventListener("load", function () { cargada = true; seguir(); });
-      gruposDeClips.push({ parar: function () { quiere = false; lista.forEach(function (v) { if (!v.paused) v.pause(); }); } });
-      pintar();
-    });
-  }
-
   /* ---------- Video de la primera pantalla ----------
-     Vertical, mudo y en bucle. Al cargar la página solo se pide su carátula: el video se pide cuando la página terminó
-     de cargar, para no frenar la primera pintura. No arranca solo si la persona pidió menos movimiento o ahorro de datos.
-     Tiene botón de pausa (se mueve solo por más de 5 segundos) y se detiene cuando sale de la pantalla.
-     Sin JavaScript quedan la carátula y los controles del navegador. No se mide como VideoReproducido: nadie lo oprimió. */
+     Vertical. Arranca solo, mudo y en bucle (los navegadores no dejan arrancar con sonido). Al cargar la página solo se pide su
+     carátula: el video se pide cuando la página terminó de cargar, para no frenar la primera pintura. No arranca solo si la persona
+     pidió menos movimiento o ahorro de datos. Tiene botón de pausa (se mueve solo por más de 5 segundos) y se detiene al salir de la pantalla.
+     Botón "Sonido": cambia a la versión con sonido (otro archivo, que solo se pide en ese momento) y la reproduce desde el principio.
+     Al terminar, al oprimir otra vez, al salir de la pantalla o si empieza a sonar otro video, vuelve al bucle mudo.
+     Sin JavaScript quedan la carátula y los controles del navegador. El bucle no se mide; oírlo con sonido sí (VideoReproducido, "hero"). */
+  var heroAMudo = function () {};
   function bucle() {
-    var v = $("hero-video"), b = $("hero-pausa");
+    var v = $("hero-video"), b = $("hero-pausa"), s = $("hero-sonido");
     if (!v || !b) return;
     var red = navigator.connection || {};
     var quiere = !sinMovimiento && !red.saveData;   // si la persona lo pausa, no vuelve a arrancar solo
-    var lista = false, aLaVista = true;
+    var lista = false, aLaVista = true, suena = false, medido = false;
     v.controls = false; v.muted = true; b.hidden = false;
     function tocar() { var promesa = v.play(); if (promesa && promesa.catch) promesa.catch(function () {}); }
     function rotulo() {
       var anda = !v.paused;
       b.classList.toggle("anda", anda);
       b.setAttribute("aria-label", anda ? "Pausar el video" : "Reproducir el video");
+      if (s) s.setAttribute("aria-pressed", String(suena));
     }
+    function aMudo(seguir) {
+      if (!suena) return;
+      suena = false;
+      v.pause(); v.removeAttribute("src"); v.muted = true; v.loop = true; v.load();   // vuelve a las fuentes del bucle, escritas en el HTML
+      rotulo();
+      if (seguir && quiere && aLaVista) tocar();
+    }
+    heroAMudo = function () { aMudo(true); };
     v.addEventListener("play", rotulo); v.addEventListener("pause", rotulo);
+    v.addEventListener("ended", function () { aMudo(true); });
     b.addEventListener("click", function () {
       if (v.paused) { quiere = true; tocar(); } else { quiere = false; v.pause(); }
     });
+    if (s && v.getAttribute("data-sonido-mp4")) {
+      s.hidden = false;
+      s.addEventListener("click", function () {
+        if (suena) { aMudo(true); return; }
+        var webm = v.getAttribute("data-sonido-webm");
+        suena = true; quiere = true;
+        todos("video[data-video]").forEach(function (otro) { if (!otro.paused) otro.pause(); });   // un solo video sonando a la vez
+        v.pause(); v.loop = false; v.muted = false;
+        v.src = webm && v.canPlayType('video/webm; codecs="av01.0.05M.08, opus"') ? webm : v.getAttribute("data-sonido-mp4");
+        v.load(); tocar(); rotulo();
+        if (!medido) { medido = true; evento("VideoReproducido", { content_name: "hero" }, true); }
+      });
+    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entradas) {
         aLaVista = entradas[0].isIntersecting;
-        if (!aLaVista) { if (!v.paused) v.pause(); }
+        if (!aLaVista) { if (suena) aMudo(false); else if (!v.paused) v.pause(); }
         else if (quiere && lista) tocar();
       }, { threshold: 0.25 }).observe(v);
     }
@@ -822,7 +777,7 @@ const CJ_PLAN = {
     try {
       rotulos();
       if (deLaDireccion()) cambio(); else pintar();   // llegar con una cantidad o con Speak ya es armar el plan
-      eventos(); preguntas(); calendario(); videos(); bucle(); clips();
+      eventos(); preguntas(); calendario(); videos(); bucle();
     }
     finally { menu(); pestanas(); movimiento(); anclaExacta(); }
   }

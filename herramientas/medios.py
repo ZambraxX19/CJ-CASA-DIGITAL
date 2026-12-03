@@ -9,7 +9,7 @@ se le pasan por carpeta.
     python3 herramientas/medios.py portadas                                 # la página 1 de cada PDF de portafolios/
     python3 herramientas/medios.py videos    <carpeta con los videos>       # los horizontales (16:9), según la tabla VIDEOS
     python3 herramientas/medios.py verticales <carpeta con los videos>      # los verticales (9:16) y el bucle mudo, según VIDEOS_VERTICALES
-    python3 herramientas/medios.py clips     <carpeta con los recortes>     # los clips con IA sin sonido, según CLIPS_IA
+    python3 herramientas/medios.py clips     <carpeta con los recortes>     # los clips con IA, según CLIPS_IA
     python3 herramientas/medios.py una <fuente> <nombre> --proporcion 3:2 --anchos 480,800,1200 [--foco 0.5,0.5]
     python3 herramientas/medios.py pesos                                    # lista lo publicado y avisa lo que pasa del tope
 
@@ -65,26 +65,29 @@ TOPE_VIDEO_MB = {"webm": 2.5, "mp4": 4.0}
 # Los que se publicaron en diciembre de 2026 se sacaron con estos mismos ajustes (un guion de ffmpeg aparte) desde los másteres:
 # hero-cj-v3-2-master.mp4, CJ-Reel-Film-Look-v8-9x16.mp4 y CJ-FOMO-pauta-v4-siyei.mp4.
 # El bucle es el mismo video del hero, sin sonido y a 540 × 960: es lo único que se reproduce solo (primera pantalla del inicio).
-# Del hero solo se publica el bucle: su versión con sonido estuvo en la galería del inicio y se quitó el 2/12/2026
-# (queda en el historial de git, commit 8505da0, por si vuelve).
+# Del hero se publican el bucle y la versión con sonido: la segunda solo se pide cuando la persona oprime "Sonido" en la primera pantalla.
 VIDEOS_VERTICALES = {
-    "hero":  ("hero-cj-v3-2-master.mp4", 0.5, True, False),
+    "hero":  ("hero-cj-v3-2-master.mp4", 0.5, True, True),
     "undia": ("CJ-Reel-Film-Look-v8-9x16.mp4", 0.3, False, True),
     "fomo":  ("CJ-FOMO-pauta-v4-siyei.mp4", 0.3, False, True),
 }
 TOPE_BUCLE_KB = {"webm": 650, "mp4": 1024}
 
-# Clips con IA (9:16, 720 × 1280, sin sonido, de 4 a 6 s): las muestras "100 % con IA" del inicio y de /planes/.
-# nombre: (recorte ya revisado, carátula). La fuente de cada uno es un recorte en H.264 a 720 × 1280, ya cortado en el tramo
-# que se revisó cuadro por cuadro; de qué original sale cada recorte y en qué segundos está en el repo del equipo
-# (clientes/cj-casa-digital/web/seleccion-videos-ia-2026-12-02.md). El MP4 se publica tal cual (sin volver a comprimir, sin
-# metadatos) y el WebM se saca de él. Regla: los nombres de archivo dicen qué se ve, nunca de quién es el producto.
+# Clips con IA (9:16, 720 × 1280, con sonido, de 5 a 10 s): las muestras "100 % con IA" del inicio, de /planes/ y de /contenido-con-ia/.
+# nombre: (recorte ya revisado, carátula). La fuente de cada uno es un recorte en H.264 con AAC a 720 × 1280, ya cortado en el tramo que se
+# revisó cuadro por cuadro y se escuchó (ni en la imagen ni en el sonido se nombra de quién es el producto). El MP4 se publica tal cual
+# (sin volver a comprimir, sin metadatos) y el WebM (AV1 con Opus) se saca de él.
+#   pareja:   generación directa (hf_20260929_011800_…), de 0,00 a 10,10 s, toma completa; el sonido es el que trajo el video (dos voces y ambiente).
+#   producto: generación directa (hf_20260929_003132_…), de 0,333 a 5,75 s; el sonido original se quitó y lleva música propia.
+#   lago:     un reel editorial ya montado, en tres tramos (0,000–0,967 s, 2,000–3,500 s y 7,500–10,433 s) y con recorte; lleva música propia.
+# El detalle (archivos originales, niveles de sonido y por qué estos tres) está en el informe de selección del repo del equipo
+# (clientes/cj-casa-digital/web/). Regla: los nombres de archivo dicen qué se ve, nunca de quién es el producto.
 CLIPS_IA = {
-    "selfie":    ("02-selfie-en-carro_720x1280.mp4", "02-selfie-en-carro_720x1280_caratula.jpg"),
-    "producto":  ("01-producto-en-manos_720x1280.mp4", "01-producto-en-manos_720x1280_caratula.jpg"),
-    "editorial": ("03-editorial-azotea_720x1280.mp4", "03-editorial-azotea_720x1280_caratula.jpg"),
+    "pareja":   ("01-pareja-selfie_720x1280.mp4", "01-pareja-selfie_720x1280_caratula.jpg"),
+    "producto": ("02-producto-en-manos_720x1280.mp4", "02-producto-en-manos_720x1280_caratula.jpg"),
+    "lago":     ("03-editorial-lago_720x1280.mp4", "03-editorial-lago_720x1280_caratula.jpg"),
 }
-TOPE_CLIP_KB = {"webm": 450, "mp4": 650}
+TOPE_CLIP_KB = {"webm": 1300, "mp4": 1500}   # el más largo dura 10 s
 
 
 def kb(ruta): return ruta.stat().st_size / 1024
@@ -210,9 +213,9 @@ def clips(carpeta, solo=None):
         if solo and nombre not in solo: continue
         if not (carpeta / fuente).exists(): print(f"FALTA la fuente {carpeta / fuente}"); continue
         webm, mp4 = DIR_VIDEO / f"cj-ia-{nombre}-720v-{VERSION}.webm", DIR_VIDEO / f"cj-ia-{nombre}-720v-{VERSION}.mp4"
-        ffmpeg("-i", carpeta / fuente, "-an", "-c:v", "libsvtav1", "-preset", "5", "-crf", "38", "-g", "48", "-svtav1-params", "tune=0",
-               "-pix_fmt", "yuv420p", "-map_metadata", "-1", webm)
-        ffmpeg("-i", carpeta / fuente, "-an", "-c:v", "copy", "-map_metadata", "-1", "-movflags", "+faststart", mp4)
+        ffmpeg("-i", carpeta / fuente, "-c:v", "libsvtav1", "-preset", "5", "-crf", "38", "-g", "48", "-svtav1-params", "tune=0",
+               "-pix_fmt", "yuv420p", "-c:a", "libopus", "-b:a", "64k", "-ac", "2", "-map_metadata", "-1", webm)
+        ffmpeg("-i", carpeta / fuente, "-c", "copy", "-map_metadata", "-1", "-movflags", "+faststart", mp4)
         im = Image.open(carpeta / caratula).convert("RGB").resize((540, 960), Image.LANCZOS)
         im.save(DIR_IMG / f"video-ia-{nombre}-540v-{VERSION}.webp", "WEBP", quality=74, method=6)
         im.save(DIR_IMG / f"video-ia-{nombre}-540v-{VERSION}.jpg", "JPEG", quality=76, optimize=True)

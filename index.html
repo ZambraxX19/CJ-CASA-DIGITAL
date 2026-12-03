@@ -81,6 +81,8 @@
 <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
 <symbol id="i-personas" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c0-3.3 2.6-5.4 6-5.4s6 2.1 6 5.4"/><circle cx="17.2" cy="9.4" r="2.4"/><path d="M17 14.4c2.5.2 4.2 1.9 4.2 4.6"/></symbol>
 <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.2 15.2L20.5 20.5"/></symbol>
+<symbol id="i-sonido" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z"/><path d="M16 9a4.2 4.2 0 010 6M18.6 6.6a7.6 7.6 0 010 10.8"/></symbol>
+<symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l5 4v-13l-5 4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
 </svg>
 
 <a class="salto" href="#principal">Saltar al contenido</a>
@@ -95,8 +97,9 @@
         <li class="solo-cel"><a href="/" aria-current="page"><b>Inicio</b><span>Qué hacemos y por dónde empezar</span></a></li>
         <li><a href="/planes/"><b>Planes y precios</b><span>Planes desde <i data-p="desde">$1.600.000</i> al mes</span></a></li>
         <li class="solo-cel"><a href="/planes/#arma-tu-plan"><b>Arma tu plan</b><span>Escoge y mira el precio</span></a></li>
+        <li><a href="/contenido-con-ia/"><b>Videos con IA</b><span>Míralos y súmalos a tu plan</span></a></li>
         <li><a href="/como-funciona/"><b>Cómo funciona</b><span>El Método Un Día, paso a paso</span></a></li>
-        <li><a href="/otros-servicios/"><b>Otros servicios</b><span>Página web, automatización, IA y Speak</span></a></li>
+        <li><a href="/otros-servicios/"><b>Otros servicios</b><span>Página web, automatización, capacitación y Speak</span></a></li>
         <li><a href="/portafolios/"><b>Portafolios</b><span>Los cinco PDF para leer o reenviar</span></a></li>
         <li class="solo-cel"><a href="/planes/#preguntas"><b>Preguntas</b><span>Tiempo, pauta, garantía y cómo empezar</span></a></li>
       </ul>
@@ -113,28 +116,32 @@
 
 <main id="principal">
 
-<!-- Primera pantalla: titular, video vertical de muestra y botones. El video va mudo y en bucle, con botón de pausa
-     (app.js, "Video de la primera pantalla"): al cargar solo se pide su carátula; el video se pide después, y no arranca
-     si la persona pidió menos movimiento o ahorro de datos. Sin JavaScript quedan la carátula y los controles del navegador. -->
+<!-- Primera pantalla: titular, video vertical de muestra y botones. El video arranca solo, mudo y en bucle, con botón de pausa y
+     botón de sonido (app.js, "Video de la primera pantalla"): al cargar solo se pide su carátula; el video se pide después, y no arranca
+     si la persona pidió menos movimiento o ahorro de datos. La versión con sonido se pide solo cuando la persona oprime "Sonido".
+     Sin JavaScript quedan la carátula y los controles del navegador. -->
 <section class="sec t-oscuro inicio" id="inicio">
   <div class="caja hero">
     <div class="hero-tit">
       <p class="etq"><span class="raya"></span>Bogotá</p>
-      <h1 class="tit t-h1"><span>Tu marca sale todas las semanas.</span> <em>Tú grabas un día al mes.</em></h1>
+      <h1 class="tit t-h1"><span>Que te vea la gente</span> <em>que te puede comprar</em></h1>
     </div>
     <figure class="hero-vid">
       <figcaption class="hero-etq">Así puede verse tu marca</figcaption>
       <div class="hero-marco">
-        <video id="hero-video" controls muted loop playsinline preload="none" poster="/assets/img/sitio/video-hero-540v-v1.webp" width="540" height="960" aria-label="Video de muestra, sin sonido: dueños de negocio en su local y productos en primer plano. Hecho con IA.">
+        <video id="hero-video" controls muted loop playsinline preload="none" poster="/assets/img/sitio/video-hero-540v-v1.webp" width="540" height="960" aria-label="Video de muestra: dueños de negocio en su local y productos en primer plano. Hecho con IA." data-sonido-webm="/assets/video/cj-hero-720v-v1.webm" data-sonido-mp4="/assets/video/cj-hero-720v-v1.mp4">
           <source src="/assets/video/cj-hero-bucle-540v-v1.webm" type='video/webm; codecs="av01.0.04M.08"'>
           <source src="/assets/video/cj-hero-bucle-540v-v1.mp4" type='video/mp4; codecs="avc1.64001f"'>
         </video>
         <p class="hero-sello">Hecho con IA</p>
-        <button type="button" class="hero-pausa" id="hero-pausa" hidden aria-label="Reproducir el video"><svg class="ic ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic ic-pausa" aria-hidden="true"><use href="#i-pausa"/></svg></button>
+        <div class="hero-botones">
+          <button type="button" class="hero-sonido" id="hero-sonido" hidden aria-pressed="false"><svg class="ic ic-mudo" aria-hidden="true"><use href="#i-mudo"/></svg><svg class="ic ic-sonido" aria-hidden="true"><use href="#i-sonido"/></svg><span>Sonido</span></button>
+          <button type="button" class="hero-pausa" id="hero-pausa" hidden aria-label="Reproducir el video"><svg class="ic ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic ic-pausa" aria-hidden="true"><use href="#i-pausa"/></svg></button>
+        </div>
       </div>
     </figure>
     <div class="hero-txt">
-      <p class="sub">Planeamos, escribimos, grabamos y editamos tu contenido del mes, con un plan para que te vea más gente.</p>
+      <p class="sub">Hacemos el contenido de tu marca para que se vea profesional, se entienda y le llegue a quien debe. Tú grabas un día al mes.</p>
       <div class="acciones">
         <a class="btn btn-acido" href="/planes/#arma-tu-plan">Arma tu plan <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
         <a class="btn btn-linea" data-wa href="https://wa.me/573009867822?text=Hola%2C%20CJ.%20Vi%20la%20p%C3%A1gina%20y%20quiero%20mi%20diagn%C3%B3stico%20de%2015%20minutos." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Escríbenos por WhatsApp</a>
@@ -144,73 +151,45 @@
   </div>
 </section>
 
-<!-- Qué cambia en tu marca: hoy → con nosotros -->
+<!-- Qué cambia en tu marca, en tres casos: la frase del dueño → qué hacemos → qué cambia. Es la pieza que más importa del inicio. -->
 <section class="sec sec-m t-claro" id="que-cambia">
   <div class="caja">
     <h2 class="tit t-h2 rev">Qué cambia en tu marca</h2>
-    <div class="cambia">
-      <div class="cambia-cab rev">
-        <div class="hoy">
-          <p class="cambia-rot">Hoy</p>
-          <div class="rachas">
-            <div class="rachas-red" role="img" aria-label="Un mes publicando por rachas: tres días seguidos, dos semanas después otros dos, y el resto vacío">
-              <i></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i>
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              <i></i><i></i><i></i><i></i><i class="p"></i><i class="p"></i><i></i>
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </div>
-          </div>
-        </div>
-        <div class="con">
-          <p class="cambia-rot">Con nosotros</p>
-          <div class="rachas">
-            <div class="rachas-red firme" role="img" aria-label="Un mes con publicaciones todas las semanas: dos por semana, repartidas en días distintos">
-              <i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i>
-              <i></i><i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i>
-              <i></i><i></i><i class="p"></i><i></i><i></i><i class="p"></i><i></i>
-              <i class="p"></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i>
-            </div>
-          </div>
-        </div>
-      </div>
-      <ul class="cambia-lista">
-        <li class="rev">
-          <p class="hoy"><svg class="ic" aria-hidden="true"><use href="#i-equis"/></svg><span class="rot">Hoy</span><span class="tx">Publicas por rachas, cuando queda tiempo.</span></p>
-          <span class="cambia-flecha" aria-hidden="true"><svg class="ic"><use href="#i-flecha"/></svg></span>
-          <p class="con"><svg class="ic" aria-hidden="true"><use href="#i-palomita"/></svg><span class="rot">Con nosotros</span><span class="tx">Tienes contenido para salir todas las semanas.</span></p>
-        </li>
-        <li class="rev">
-          <p class="hoy"><svg class="ic" aria-hidden="true"><use href="#i-equis"/></svg><span class="rot">Hoy</span><span class="tx">Prendes la cámara sin saber qué decir.</span></p>
-          <span class="cambia-flecha" aria-hidden="true"><svg class="ic"><use href="#i-flecha"/></svg></span>
-          <p class="con"><svg class="ic" aria-hidden="true"><use href="#i-palomita"/></svg><span class="rot">Con nosotros</span><span class="tx">Cada video llega con guion y alguien te dirige.</span></p>
-        </li>
-        <li class="rev">
-          <p class="hoy"><svg class="ic" aria-hidden="true"><use href="#i-equis"/></svg><span class="rot">Hoy</span><span class="tx">Grabar te quita tiempo todas las semanas.</span></p>
-          <span class="cambia-flecha" aria-hidden="true"><svg class="ic"><use href="#i-flecha"/></svg></span>
-          <p class="con"><svg class="ic" aria-hidden="true"><use href="#i-palomita"/></svg><span class="rot">Con nosotros</span><span class="tx">Grabas un día al mes.</span></p>
-        </li>
-        <li class="rev">
-          <p class="hoy"><svg class="ic" aria-hidden="true"><use href="#i-equis"/></svg><span class="rot">Hoy</span><span class="tx">Publicas y esperas a ver quién lo ve.</span></p>
-          <span class="cambia-flecha" aria-hidden="true"><svg class="ic"><use href="#i-flecha"/></svg></span>
-          <p class="con"><svg class="ic" aria-hidden="true"><use href="#i-palomita"/></svg><span class="rot">Con nosotros</span><span class="tx">Tu mejor contenido del mes va con pauta, para que lo vea gente que todavía no te conoce.*</span></p>
-        </li>
-        <li class="rev">
-          <p class="hoy"><svg class="ic" aria-hidden="true"><use href="#i-equis"/></svg><span class="rot">Hoy</span><span class="tx">No sabes qué te van a entregar ni cuándo.</span></p>
-          <span class="cambia-flecha" aria-hidden="true"><svg class="ic"><use href="#i-flecha"/></svg></span>
-          <p class="con"><svg class="ic" aria-hidden="true"><use href="#i-palomita"/></svg><span class="rot">Con nosotros</span><span class="tx">Acordamos cuántas piezas y qué día antes de empezar.</span></p>
-        </li>
-      </ul>
-    </div>
-    <p class="letra-ch rev">*Con el plan completo.</p>
-    <div class="cambia-fin rev">
-      <p class="dest">Más presencia es el primer paso. El segundo es que te vea gente nueva: para eso planeamos cada mes.</p>
+    <p class="cuerpo cuerpo-g casos-sub rev">Tres casos. Mira cuál es el tuyo.</p>
+    <ol class="casos">
+      <li class="caso rev">
+        <p class="caso-n" aria-hidden="true">1</p>
+        <h3 class="caso-frase">“Publico, pero no me ve la gente que me compra.”</h3>
+        <dl>
+          <div class="caso-que"><dt>Qué hacemos</dt><dd>Definimos a quién quieres llegar y le ponemos pauta a tu mejor contenido.*</dd></div>
+          <div class="caso-cambia"><dt>Qué cambia</dt><dd>Tu contenido se le muestra a ese público.</dd></div>
+        </dl>
+      </li>
+      <li class="caso rev">
+        <p class="caso-n" aria-hidden="true">2</p>
+        <h3 class="caso-frase">“Publico, pero quiero que se vea más profesional.”</h3>
+        <dl>
+          <div class="caso-que"><dt>Qué hacemos</dt><dd>Guion, dirección, luces PRO y edición en cada pieza.</dd></div>
+          <div class="caso-cambia"><dt>Qué cambia</dt><dd>Tu marca se ve cuidada en todo lo que publica.</dd></div>
+        </dl>
+      </li>
+      <li class="caso rev">
+        <p class="caso-n" aria-hidden="true">3</p>
+        <h3 class="caso-frase">“Quiero que más gente entienda mi marca y me escriba.”</h3>
+        <dl>
+          <div class="caso-que"><dt>Qué hacemos</dt><dd>Un mensaje claro, todas las semanas, y pauta para llevarlo más lejos.*</dd></div>
+          <div class="caso-cambia"><dt>Qué cambia</dt><dd>Más gente sabe qué vendes: de ahí pueden salir más clientes.</dd></div>
+        </dl>
+      </li>
+    </ol>
+    <div class="casos-pie rev">
+      <p class="letra-ch">*Con el plan completo.</p>
       <a class="enlace-ir" href="/planes/#que-cambia">Ver qué cambia con cada plan <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- Método Un Día: los cinco pasos, el reel "Un día de grabación" y el calendario que se toca.
-     En los calendarios las publicaciones van repartidas por el mes (no siempre los mismos días de la semana): pedido del usuario, 2/12/2026.
+<!-- Método Un Día, en corto: cinco pasos de una línea y el reel. La versión larga está en /como-funciona/.
      Los id vacíos son las anclas de cuando el sitio era una sola página (sin JavaScript llevan aquí). -->
 <section class="sec sec-m t-negro" id="metodo">
   <span class="ancla" id="como"></span><span class="ancla" id="problema"></span><span class="ancla" id="giro"></span><span class="ancla" id="treinta"></span>
@@ -222,14 +201,15 @@
     </div>
     <div class="met-red">
       <div>
-        <ol class="met">
-          <li class="rev pc"><span class="n" aria-hidden="true">1</span><h3>Estrategia del mes</h3><p>Definimos a qué personas quieres llegar, estudiamos a tu competencia y armamos el mensaje, los temas y el calendario.</p></li>
-          <li class="rev"><span class="n" aria-hidden="true">2</span><h3>Guiones</h3><p>Cada video y cada texto, escritos antes de grabar.</p></li>
-          <li class="rev dia"><span class="n" aria-hidden="true">3</span><h3>El Día</h3><p>Grabamos todo en una jornada, con dirección, micrófonos, trípodes y luces PRO. Tú pones la cara.</p></li>
-          <li class="rev"><span class="n" aria-hidden="true">4</span><h3>Entrega</h3><p>Cada pieza editada o diseñada, con su portada y su descripción.</p></li>
-          <li class="rev pc"><span class="n" aria-hidden="true">5</span><h3>Publicación y pauta</h3><p>Publicamos, respondemos y ponemos pauta. Con lo que funcionó este mes, ajustamos el siguiente.</p></li>
+        <ol class="met met-corto">
+          <li class="rev pc"><span class="n" aria-hidden="true">1</span><h3>Estrategia del mes</h3><p>A quién llegarle y qué decir.</p></li>
+          <li class="rev"><span class="n" aria-hidden="true">2</span><h3>Guiones</h3><p>Cada pieza, escrita antes de grabar.</p></li>
+          <li class="rev dia"><span class="n" aria-hidden="true">3</span><h3>El Día</h3><p>Grabamos todo en una jornada.</p></li>
+          <li class="rev"><span class="n" aria-hidden="true">4</span><h3>Entrega</h3><p>Piezas editadas, listas para publicar.</p></li>
+          <li class="rev pc"><span class="n" aria-hidden="true">5</span><h3>Publicación y pauta</h3><p>Publicamos y le ponemos pauta.</p></li>
         </ol>
         <p class="met-pie rev"><i aria-hidden="true"></i>Los pasos 1 y 5 vienen en el plan completo.</p>
+        <a class="btn btn-acido met-ir rev" href="/como-funciona/">Ver el método paso a paso <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
       </div>
       <figure class="vid vid-v met-reel rev" id="video-undia">
         <div class="vid-marco">
@@ -244,250 +224,75 @@
         <figcaption class="sr" id="vd-undia">Video vertical con sonido. Una presentadora con gafas camina por una calle y después habla desde un escritorio; aparecen el cotizador de la página y muestras de videos. Cierra con el logo de CJ. Hecho con IA.</figcaption>
       </figure>
     </div>
-    <div class="met-mes">
-      <!-- Calendario. Sin JavaScript es la imagen de un mes tipo; con JavaScript cada día es un botón
-           (app.js, "Calendario del inicio"): se marcan los días de publicación y "Armar este plan" lleva esa cantidad al cotizador. -->
-      <div class="cal" id="cal">
-        <p class="cal-pista" id="cal-pista" hidden><svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg>Toca los días en que quieres publicar.</p>
-        <figure>
-          <div class="cal-dias" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
-          <div class="cal-red" role="img" aria-label="Calendario del mes: un día de grabación y ocho días de publicación">
-            <i class="g" style="--n:0"><svg class="ic" aria-hidden="true"><use href="#i-camara"/></svg></i><i></i><i class="p" style="--n:1"></i><i></i><i></i><i class="p" style="--n:2"></i><i></i>
-            <i class="p" style="--n:3"></i><i></i><i></i><i class="p" style="--n:4"></i><i></i><i></i><i></i>
-            <i></i><i class="p" style="--n:5"></i><i></i><i></i><i class="p" style="--n:6"></i><i></i><i></i>
-            <i></i><i></i><i class="p" style="--n:7"></i><i></i><i></i><i class="p" style="--n:8"></i><i></i>
-          </div>
-          <figcaption class="leyenda"><span><i class="l-g"></i>Grabación</span><span><i class="l-p"></i>Publicación</span><span class="tipo">Mes tipo</span></figcaption>
-        </figure>
-        <div class="cal-pie" id="cal-pie" hidden>
-          <p class="cal-cuenta" id="cal-cuenta" aria-live="polite" aria-atomic="true"><b><span id="cal-n">8 publicaciones</span> al mes.</b> <span>Solo contenidos: <b id="cal-precio">$1.600.000</b>.</span></p>
-          <a class="btn btn-linea btn-ch" id="cal-armar" href="/planes/?contenidos=8#arma-tu-plan">Armar este plan <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-          <p class="cal-aviso" id="cal-aviso" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-      <div class="met-parte rev">
-        <svg class="ic" aria-hidden="true"><use href="#i-claqueta"/></svg>
-        <p class="dest">Tu parte del mes: un día de grabación de 4 a 6 horas y dos sesiones cortas de preparación.</p>
-        <a class="btn btn-acido" href="/como-funciona/">Ver el método paso a paso <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-      </div>
-    </div>
   </div>
 </section>
 
-<!-- ¿Qué buscas?: los cinco atajos. Primero lo que logras; debajo, en pequeño, el dato. -->
-<section class="sec sec-m t-claro" id="buscas">
-  <div class="caja buscas">
-    <h2 class="tit t-h3 rev">¿Qué buscas?</h2>
-    <ul class="buscas-red">
-      <li><span class="ancla" id="cotizador"></span><span class="ancla" id="contenido"></span><span class="ancla" id="incluye"></span><span class="ancla" id="preguntas"></span><a class="busca destacada" id="planes" href="/planes/">
-        <picture class="busca-img">
-          <source type="image/avif" srcset="/assets/img/sitio/tarjeta-1-contenido-480-v1.avif 480w, /assets/img/sitio/tarjeta-1-contenido-800-v1.avif 800w, /assets/img/sitio/tarjeta-1-contenido-1200-v1.avif 1200w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, (min-width: 700px) 104px, calc(100vw - 40px)">
-          <source type="image/webp" srcset="/assets/img/sitio/tarjeta-1-contenido-480-v1.webp 480w, /assets/img/sitio/tarjeta-1-contenido-800-v1.webp 800w, /assets/img/sitio/tarjeta-1-contenido-1200-v1.webp 1200w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, (min-width: 700px) 104px, calc(100vw - 40px)">
-          <img src="/assets/img/sitio/tarjeta-1-contenido-800-v1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
-        </picture>
-        <span class="busca-t"><b>Quiero contenido para mis redes cada mes</b><span>Tu marca sale todas las semanas y tú solo grabas un día.</span><small>Plan 8, 12 o 15 · desde <span data-p="desde">$1.600.000</span> al mes</small></span>
-        <span class="busca-ir">Ver los planes <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
-      </a></li>
-      <li><a class="busca" href="/planes/#start-content">
-        <picture class="busca-img">
-          <source type="image/avif" srcset="/assets/img/sitio/tarjeta-2-start-content-480-v1.avif 480w, /assets/img/sitio/tarjeta-2-start-content-800-v1.avif 800w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, 104px">
-          <source type="image/webp" srcset="/assets/img/sitio/tarjeta-2-start-content-480-v1.webp 480w, /assets/img/sitio/tarjeta-2-start-content-800-v1.webp 800w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, 104px">
-          <img src="/assets/img/sitio/tarjeta-2-start-content-800-v1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
-        </picture>
-        <span class="busca-t"><b>Quiero empezar con algo pequeño</b><span>En 15 días tienes 4 videos listos y ya sabes cómo trabajamos.</span><small>Start Content · <span data-p="startContent">$1.200.000</span>, pago único</small></span>
-        <span class="busca-ir">Ver Start Content <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
-      </a></li>
-      <li><a class="busca" href="/otros-servicios/#speak">
-        <picture class="busca-img">
-          <source type="image/avif" srcset="/assets/img/sitio/tarjeta-3-speak-480-v1.avif 480w, /assets/img/sitio/tarjeta-3-speak-800-v1.avif 800w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, 104px">
-          <source type="image/webp" srcset="/assets/img/sitio/tarjeta-3-speak-480-v1.webp 480w, /assets/img/sitio/tarjeta-3-speak-800-v1.webp 800w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, 104px">
-          <img src="/assets/img/sitio/tarjeta-3-speak-800-v1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
-        </picture>
-        <span class="busca-t"><b>Quiero perderle el miedo a la cámara</b><span>Aprendes a hablarle a la cámara sin enredarte, con alguien que te corrige.</span><small>Speak · 4 u 8 clases virtuales · desde <span data-p="speakPro">$800.000</span></small></span>
-        <span class="busca-ir">Ver Speak <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
-      </a></li>
-      <li><a class="busca" id="ia" href="/otros-servicios/">
-        <picture class="busca-img">
-          <source type="image/avif" srcset="/assets/img/sitio/tarjeta-4-ia-negocio-480-v1.avif 480w, /assets/img/sitio/tarjeta-4-ia-negocio-800-v1.avif 800w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, 104px">
-          <source type="image/webp" srcset="/assets/img/sitio/tarjeta-4-ia-negocio-480-v1.webp 480w, /assets/img/sitio/tarjeta-4-ia-negocio-800-v1.webp 800w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, 104px">
-          <img src="/assets/img/sitio/tarjeta-4-ia-negocio-800-v1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
-        </picture>
-        <span class="busca-t"><b>Página web, automatización o IA para mi negocio</b><span>Le quitas a tu negocio trabajo que hoy se hace a mano.</span><small>Se cotiza en el diagnóstico</small></span>
-        <span class="busca-ir">Ver otros servicios <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
-      </a></li>
-      <li><a class="busca" href="/portafolios/">
-        <picture class="busca-img">
-          <source type="image/avif" srcset="/assets/img/sitio/tarjeta-5-portafolios-480-v1.avif 480w, /assets/img/sitio/tarjeta-5-portafolios-800-v1.avif 800w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, 104px">
-          <source type="image/webp" srcset="/assets/img/sitio/tarjeta-5-portafolios-480-v1.webp 480w, /assets/img/sitio/tarjeta-5-portafolios-800-v1.webp 800w" sizes="(min-width: 1240px) 226px, (min-width: 1000px) 30vw, 104px">
-          <img src="/assets/img/sitio/tarjeta-5-portafolios-800-v1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
-        </picture>
-        <span class="busca-t"><b>Quiero ver los portafolios en PDF</b><span>El método completo, para leer con calma o reenviar a quien decide contigo.</span><small>5 documentos</small></span>
-        <span class="busca-ir">Ver los portafolios <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
-      </a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- Lo que nos hace distintos: las tres formas de hacer un video y las muestras hechas con IA. Conserva el ancla #videos-ia (viene de anuncios y de la bio).
-     Arriba, tres clips verticales sin sonido (app.js, "Clips con IA"): se mueven de a uno cuando están a la vista, con un botón para pausarlos; no arrancan
-     solos con "menos movimiento" ni con ahorro de datos, y su video no se pide antes de eso. Abajo, los tres cortos con sonido: al cargar solo se pide el cuadro
-     de espera de cada uno (preload="none"), y al reproducir uno se pausan los demás. Sin JavaScript, todos con los controles del navegador.
-     De los productos que salen en los videos se dice qué son, nunca de quién son. -->
+<!-- Videos con IA: un avance con tres muestras. Todo lo demás (los tres cortos, las tres formas, cómo entra al plan) está en /contenido-con-ia/.
+     Conserva el ancla #videos-ia, que viene de anuncios y de la bio. Los videos se piden cuando la persona oprime reproducir (preload="none"),
+     suenan de a uno y se repiten hasta que la persona los pausa. De los productos que salen se dice qué son, nunca de quién son. -->
 <section class="sec sec-m t-oscuro" id="videos-ia">
-  <div class="caja">
-    <div class="ia-cab2">
-      <p class="etq rev"><span class="raya"></span>Lo que nos hace distintos</p>
-      <h2 class="tit t-h2 rev">Te grabamos, lo hacemos con IA o mezclamos las dos</h2>
-      <p class="cuerpo cuerpo-g rev">La gente le cree a una persona, y por eso te grabamos. Pero un día de grabación tiene un límite: lo que alcanzas a grabar y lo que hay en tu local. Con IA, tu contenido ya no depende solo de ese día.</p>
-    </div>
-    <ul class="formas">
-      <li class="forma rev">
-        <p class="forma-ic" aria-hidden="true"><span><svg class="ic"><use href="#i-camara"/></svg></span></p>
-        <h3>Grabado contigo</h3>
-        <dl>
-          <div><dt>Qué es</dt><dd>Sales tú, hablándole a tu cliente.</dd></div>
-          <div><dt>Para qué sirve</dt><dd>Para que te conozcan y sepan quién está detrás del negocio.</dd></div>
-        </dl>
-      </li>
-      <li class="forma rev">
-        <p class="forma-ic" aria-hidden="true"><span><svg class="ic"><use href="#i-camara"/></svg></span><b>+</b><span><svg class="ic"><use href="#i-chispa"/></svg></span></p>
-        <h3>Grabado contigo + IA</h3>
-        <dl>
-          <div><dt>Qué es</dt><dd>Sales tú, y la IA muestra lo que ese día no se pudo grabar: otro lugar, tu producto en otra escena.</dd></div>
-          <div><dt>Para qué sirve</dt><dd>Para mostrar más de lo que cabe en tu local.</dd></div>
-        </dl>
-      </li>
-      <li class="forma ia rev">
-        <p class="forma-ic" aria-hidden="true"><span><svg class="ic"><use href="#i-chispa"/></svg></span></p>
-        <h3>100 % con IA</h3>
-        <dl>
-          <div><dt>Qué es</dt><dd>Nadie graba: lo escribimos y lo producimos con IA.</dd></div>
-          <div><dt>Para qué sirve</dt><dd>Para publicar más videos sin grabar más, y seguir saliendo cuando no puedes grabar.</dd></div>
-        </dl>
-      </li>
-    </ul>
-    <div class="clips-zona" data-clips>
-      <div class="clips-cab rev">
-        <p class="dest">Estos videos se hicieron con IA. Nadie los grabó.</p>
-        <button type="button" class="clips-pausa" hidden><svg class="ic ic-play" aria-hidden="true"><use href="#i-play"/></svg><svg class="ic ic-pausa" aria-hidden="true"><use href="#i-pausa"/></svg><span>Reproducir los videos</span></button>
+  <div class="caja avance">
+    <div class="avance-cab">
+      <div>
+        <p class="etq rev"><span class="raya"></span>Videos con IA</p>
+        <h2 class="tit t-h2 rev">Cuesta creer que nadie los grabó</h2>
+        <p class="cuerpo cuerpo-g rev">Videos hechos con IA para que tu marca se vea distinta y salga más sin grabar más.</p>
       </div>
-      <div class="clips tira rev">
-        <figure class="clip">
-          <div class="clip-marco">
-            <video data-clip="selfie" controls muted loop playsinline preload="none" poster="/assets/img/sitio/video-ia-selfie-540v-v1.webp" width="720" height="1280" aria-label="Video hecho con IA, sin sonido: una mujer con gafas de sol habla a la cámara desde un carro, con el mar al fondo.">
-              <source src="/assets/video/cj-ia-selfie-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08"'>
-              <source src="/assets/video/cj-ia-selfie-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f"'>
-            </video>
-            <p class="vid-etq">100 % con IA</p>
-            <button type="button" class="clip-ver" hidden aria-label="Reproducir: Gafas de sol · selfie en un carro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
-          </div>
-          <figcaption>Gafas de sol · selfie en un carro</figcaption>
-        </figure>
-        <figure class="clip">
-          <div class="clip-marco">
-            <video data-clip="producto" controls muted loop playsinline preload="none" poster="/assets/img/sitio/video-ia-producto-540v-v1.webp" width="720" height="1280" aria-label="Video hecho con IA, sin sonido: unas gafas de sol sobre una piedra clara y unas manos que las abren.">
-              <source src="/assets/video/cj-ia-producto-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08"'>
-              <source src="/assets/video/cj-ia-producto-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f"'>
-            </video>
-            <p class="vid-etq">100 % con IA</p>
-            <button type="button" class="clip-ver" hidden aria-label="Reproducir: Gafas de sol · el producto en detalle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
-          </div>
-          <figcaption>Gafas de sol · el producto en detalle</figcaption>
-        </figure>
-        <figure class="clip">
-          <div class="clip-marco">
-            <video data-clip="editorial" controls muted loop playsinline preload="none" poster="/assets/img/sitio/video-ia-editorial-540v-v1.webp" width="720" height="1280" aria-label="Video hecho con IA, sin sonido: una mujer rubia con gafas de sol en una azotea al atardecer, con la ciudad al fondo.">
-              <source src="/assets/video/cj-ia-editorial-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08"'>
-              <source src="/assets/video/cj-ia-editorial-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f"'>
-            </video>
-            <p class="vid-etq">100 % con IA</p>
-            <button type="button" class="clip-ver" hidden aria-label="Reproducir: Gafas de sol · editorial al atardecer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
-          </div>
-          <figcaption>Gafas de sol · editorial al atardecer</figcaption>
-        </figure>
-      </div>
+      <a class="btn btn-acido rev" href="/contenido-con-ia/">Ver los videos con IA <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
     </div>
-    <div class="vids tira">
-      <figure class="vid rev" id="video-nieve">
+    <div class="clips tira">
+      <figure class="vid vid-v rev" id="video-ia-pareja">
         <div class="vid-marco">
-          <video controls playsinline preload="none" poster="/assets/img/sitio/video-nieve-960-v1.webp" width="1280" height="720" data-video="nieve" aria-labelledby="vt-nieve" aria-describedby="vd-nieve">
-            <source src="/assets/video/cj-nieve-720-v1.webm" type='video/webm; codecs="av01.0.05M.08, opus"'>
-            <source src="/assets/video/cj-nieve-720-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
-            <a href="/assets/video/cj-nieve-720-v1.mp4">Ver el video (MP4, 1,2 MB)</a>
+          <video controls playsinline preload="none" poster="/assets/img/sitio/video-ia-pareja-540v-v1.webp" width="720" height="1280" data-video="ia-pareja" aria-labelledby="vt-ia-pareja" aria-describedby="vd-ia-pareja">
+            <source src="/assets/video/cj-ia-pareja-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08, opus"'>
+            <source src="/assets/video/cj-ia-pareja-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
+            <a href="/assets/video/cj-ia-pareja-720v-v1.mp4">Ver el video (MP4, 1,4 MB)</a>
           </video>
           <p class="vid-etq">100 % con IA</p>
-          <button type="button" class="vid-play" hidden aria-label="Reproducir: Sin cámara y sin equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
+          <button type="button" class="vid-play vid-ver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg>Ver el video<span class="sr">: Una pareja en selfie</span></button>
         </div>
-        <figcaption>
-          <h3 id="vt-nieve">Sin cámara y sin equipo</h3>
-          <p class="vid-meta">15 s · Publicado en nuestro TikTok</p>
-          <p id="vd-nieve">Una mujer con gafas y abrigo negro en un paisaje nevado, con frases cortas en pantalla. Cierra con el logo de CJ.</p>
-        </figcaption>
+        <figcaption><h3 id="vt-ia-pareja">Una pareja en selfie</h3><p class="sr" id="vd-ia-pareja">Video hecho con IA: una pareja se graba en selfie en el patio de su casa.</p></figcaption>
       </figure>
-      <figure class="vid rev" id="video-acantilado">
+      <figure class="vid vid-v rev" id="video-ia-producto">
         <div class="vid-marco">
-          <video controls playsinline preload="none" poster="/assets/img/sitio/video-acantilado-960-v1.webp" width="1280" height="720" data-video="acantilado" aria-labelledby="vt-acantilado" aria-describedby="vd-acantilado">
-            <source src="/assets/video/cj-acantilado-720-v1.webm" type='video/webm; codecs="av01.0.05M.08, opus"'>
-            <source src="/assets/video/cj-acantilado-720-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
-            <a href="/assets/video/cj-acantilado-720-v1.mp4">Ver el video (MP4, 1,7 MB)</a>
+          <video controls loop playsinline preload="none" poster="/assets/img/sitio/video-ia-producto-540v-v1.webp" width="720" height="1280" data-video="ia-producto" aria-labelledby="vt-ia-producto" aria-describedby="vd-ia-producto">
+            <source src="/assets/video/cj-ia-producto-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08, opus"'>
+            <source src="/assets/video/cj-ia-producto-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
+            <a href="/assets/video/cj-ia-producto-720v-v1.mp4">Ver el video (MP4, 0,5 MB)</a>
           </video>
           <p class="vid-etq">100 % con IA</p>
-          <button type="button" class="vid-play" hidden aria-label="Reproducir: Un corto en un acantilado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
+          <button type="button" class="vid-play vid-ver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg>Ver el video<span class="sr">: El producto, de cerca</span></button>
         </div>
-        <figcaption>
-          <h3 id="vt-acantilado">Un corto en un acantilado</h3>
-          <p class="vid-meta">15 s · Publicado en nuestro TikTok</p>
-          <p id="vd-acantilado">Una pareja en un acantilado frente al mar. Al fondo, una explosión sobre la ciudad y una ola que se acerca.</p>
-        </figcaption>
+        <figcaption><h3 id="vt-ia-producto">El producto, de cerca</h3><p class="sr" id="vd-ia-producto">Video hecho con IA: unas manos abren unas gafas de sol sobre una mesa de piedra.</p></figcaption>
       </figure>
-      <figure class="vid rev" id="video-bunker">
+      <figure class="vid vid-v rev" id="video-ia-lago">
         <div class="vid-marco">
-          <video controls playsinline preload="none" poster="/assets/img/sitio/video-bunker-960-v1.webp" width="1280" height="720" data-video="bunker" aria-labelledby="vt-bunker" aria-describedby="vd-bunker">
-            <source src="/assets/video/cj-bunker-720-v1.webm" type='video/webm; codecs="av01.0.05M.08, opus"'>
-            <source src="/assets/video/cj-bunker-720-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
-            <a href="/assets/video/cj-bunker-720-v1.mp4">Ver el video (MP4, 3,3 MB)</a>
+          <video controls loop playsinline preload="none" poster="/assets/img/sitio/video-ia-lago-540v-v1.webp" width="720" height="1280" data-video="ia-lago" aria-labelledby="vt-ia-lago" aria-describedby="vd-ia-lago">
+            <source src="/assets/video/cj-ia-lago-720v-v1.webm" type='video/webm; codecs="av01.0.05M.08, opus"'>
+            <source src="/assets/video/cj-ia-lago-720v-v1.mp4" type='video/mp4; codecs="avc1.64001f, mp4a.40.2"'>
+            <a href="/assets/video/cj-ia-lago-720v-v1.mp4">Ver el video (MP4, 0,9 MB)</a>
           </video>
           <p class="vid-etq">100 % con IA</p>
-          <button type="button" class="vid-play" hidden aria-label="Reproducir: Un corto de ciencia ficción"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg></button>
+          <button type="button" class="vid-play vid-ver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L19 12z"/></svg>Ver el video<span class="sr">: Editorial junto al lago</span></button>
         </div>
-        <figcaption>
-          <h3 id="vt-bunker">Un corto de ciencia ficción</h3>
-          <p class="vid-meta">23 s · Publicado en nuestro TikTok</p>
-          <p id="vd-bunker">Un hombre corre con un grupo por un túnel hasta un búnker y cierra la puerta blindada. Trae subtítulos.</p>
-        </figcaption>
+        <figcaption><h3 id="vt-ia-lago">Editorial junto al lago</h3><p class="sr" id="vd-ia-lago">Video hecho con IA: una mujer con pañoleta y gafas de sol junto a un lago, con carros clásicos y una lancha.</p></figcaption>
       </figure>
-    </div>
-    <div class="ia-fin rev">
-      <p class="cuerpo cuerpo-g">Con el plan completo, la estrategia del mes decide contigo qué videos se graban y cuáles se hacen con IA. Tú escoges cuántos, desde uno.</p>
-      <div class="via-acc">
-        <a class="btn btn-acido" href="/planes/#arma-tu-plan">Armar mi plan con videos con IA <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></a>
-        <a class="enlace-ir" href="/portafolios/cj-scale-ai.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-portada"/></svg> Ver el PDF de Scale AI</a>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- Garantía de entrega, y por qué no dejarlo para después (reel) -->
-<section class="sec sec-m t-claro" id="garantia">
-  <div class="caja">
-    <div class="garantia gar-ancha rev">
-      <svg class="ic ic-g" aria-hidden="true"><use href="#i-sello"/></svg>
-      <h2 class="dest">Garantizamos el número de piezas y la fecha de entrega.</h2>
-      <div>
-        <p class="cuerpo">Antes de empezar acordamos contigo cuántas piezas son y qué día las recibes. Eso depende de nosotros y eso es lo que garantizamos.</p>
-        <p class="cuerpo">Trabajamos cada mes para que te vea más gente: un plan, publicación constante y pauta sobre tu mejor contenido.</p>
+<!-- Por qué no dejarlo para después -->
+<section class="sec sec-m t-claro" id="por-que-ahora">
+  <div class="caja fomo">
+    <div>
+      <h2 class="tit t-h2 rev">Tu cliente ya está en redes</h2>
+      <div class="dato rev">
+        <div class="puntos" role="img" aria-label="Cien puntos: 47 resaltados"><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="dato-n">47&nbsp;%</p>
       </div>
+      <p class="cuerpo cuerpo-g rev">Casi la mitad de los colombianos descubre productos nuevos ahí. Si este mes no sales, este mes ven a otros.</p>
+      <p class="fuente rev">EY, Future Consumer Index 2025, Colombia.</p>
     </div>
-    <div class="fomo" id="por-que-ahora">
-      <div>
-        <h2 class="tit t-h2 rev">Tu cliente ya está en redes</h2>
-        <div class="dato rev">
-          <div class="puntos" role="img" aria-label="Cien puntos: 47 resaltados"><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <p class="dato-n" aria-hidden="true">47 %</p>
-        </div>
-        <p class="cuerpo cuerpo-g rev">Casi la mitad de los colombianos descubre productos nuevos ahí: el 47&nbsp;%. Si este mes no sales, este mes ven a otros.</p>
-        <p class="fuente rev">EY, Future Consumer Index 2025, Colombia.</p>
-      </div>
       <figure class="vid vid-v rev" id="video-fomo">
         <div class="vid-marco">
           <video controls playsinline preload="none" poster="/assets/img/sitio/video-fomo-540v-v1.webp" width="720" height="1280" data-video="fomo" aria-label="Por qué no dejarlo para después" aria-describedby="vd-fomo">
@@ -500,7 +305,58 @@
         </div>
         <figcaption class="sr" id="vd-fomo">Video vertical con sonido. Una presentadora de pelo corto y chaqueta negra habla desde un local; aparecen cifras en pantalla, gente en la calle y una compra en una tienda. Cierra con un calendario del mes y el logo de CJ. Hecho con IA.</figcaption>
       </figure>
-    </div>
+  </div>
+</section>
+
+<!-- ¿Qué buscas?: cuatro atajos, en renglones. Aquí siguen los id de cuando el sitio era una sola página, junto al enlace a su página nueva. -->
+<section class="sec sec-m t-oscuro" id="buscas">
+  <div class="caja buscas">
+    <h2 class="tit t-h3 rev">¿Qué buscas?</h2>
+    <ul class="atajos-c rev">
+      <li><span class="ancla" id="cotizador"></span><span class="ancla" id="contenido"></span><span class="ancla" id="incluye"></span><span class="ancla" id="preguntas"></span><a class="busca" id="planes" href="/planes/">
+        <picture class="busca-img">
+          <source type="image/avif" srcset="/assets/img/sitio/tarjeta-1-contenido-480-v1.avif 480w, /assets/img/sitio/tarjeta-1-contenido-800-v1.avif 800w" sizes="(min-width: 1000px) 88px, 72px">
+          <source type="image/webp" srcset="/assets/img/sitio/tarjeta-1-contenido-480-v1.webp 480w, /assets/img/sitio/tarjeta-1-contenido-800-v1.webp 800w" sizes="(min-width: 1000px) 88px, 72px">
+          <img src="/assets/img/sitio/tarjeta-1-contenido-800-v1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+        </picture>
+        <b>Contenido para mis redes cada mes</b>
+        <span class="busca-ir">Ver los planes <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
+      </a></li>
+      <li><a class="busca" href="/planes/#start-content">
+        <picture class="busca-img">
+          <source type="image/avif" srcset="/assets/img/sitio/tarjeta-2-start-content-480-v1.avif 480w, /assets/img/sitio/tarjeta-2-start-content-800-v1.avif 800w" sizes="(min-width: 1000px) 88px, 72px">
+          <source type="image/webp" srcset="/assets/img/sitio/tarjeta-2-start-content-480-v1.webp 480w, /assets/img/sitio/tarjeta-2-start-content-800-v1.webp 800w" sizes="(min-width: 1000px) 88px, 72px">
+          <img src="/assets/img/sitio/tarjeta-2-start-content-800-v1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+        </picture>
+        <b>Empezar con algo pequeño</b>
+        <span class="busca-ir">Ver Start Content <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
+      </a></li>
+      <li><a class="busca" href="/otros-servicios/#speak">
+        <picture class="busca-img">
+          <source type="image/avif" srcset="/assets/img/sitio/tarjeta-3-speak-480-v1.avif 480w, /assets/img/sitio/tarjeta-3-speak-800-v1.avif 800w" sizes="(min-width: 1000px) 88px, 72px">
+          <source type="image/webp" srcset="/assets/img/sitio/tarjeta-3-speak-480-v1.webp 480w, /assets/img/sitio/tarjeta-3-speak-800-v1.webp 800w" sizes="(min-width: 1000px) 88px, 72px">
+          <img src="/assets/img/sitio/tarjeta-3-speak-800-v1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+        </picture>
+        <b>Perderle el miedo a la cámara</b>
+        <span class="busca-ir">Ver Speak <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
+      </a></li>
+      <li><a class="busca" id="ia" href="/otros-servicios/">
+        <picture class="busca-img">
+          <source type="image/avif" srcset="/assets/img/sitio/tarjeta-4-ia-negocio-480-v1.avif 480w, /assets/img/sitio/tarjeta-4-ia-negocio-800-v1.avif 800w" sizes="(min-width: 1000px) 88px, 72px">
+          <source type="image/webp" srcset="/assets/img/sitio/tarjeta-4-ia-negocio-480-v1.webp 480w, /assets/img/sitio/tarjeta-4-ia-negocio-800-v1.webp 800w" sizes="(min-width: 1000px) 88px, 72px">
+          <img src="/assets/img/sitio/tarjeta-4-ia-negocio-800-v1.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+        </picture>
+        <b>Página web, automatización o IA para mi negocio</b>
+        <span class="busca-ir">Ver otros servicios <svg class="ic" aria-hidden="true"><use href="#i-flecha"/></svg></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- La garantía, en una línea, justo antes del cierre -->
+<section class="gar-franja" id="garantia">
+  <div class="caja">
+    <p class="rev"><svg class="ic" aria-hidden="true"><use href="#i-sello"/></svg><span>Antes de empezar acordamos contigo cuántas piezas son y qué día las recibes. Eso lo garantizamos.</span></p>
   </div>
 </section>
 
@@ -532,6 +388,7 @@
           <li><a href="/" aria-current="page">Inicio</a></li>
           <li><a href="/planes/">Planes y precios</a></li>
           <li><a href="/planes/#arma-tu-plan">Arma tu plan</a></li>
+          <li><a href="/contenido-con-ia/">Videos con IA</a></li>
           <li><a href="/como-funciona/">Cómo funciona</a></li>
           <li><a href="/otros-servicios/">Otros servicios</a></li>
           <li><a href="/portafolios/">Portafolios</a></li>

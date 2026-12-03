@@ -46,6 +46,6 @@ function iniciar(puerto) {
   });
 }
 
-const PAGINAS = ["/", "/planes/", "/como-funciona/", "/otros-servicios/", "/portafolios/"];
+const PAGINAS = ["/", "/planes/", "/contenido-con-ia/", "/como-funciona/", "/otros-servicios/", "/portafolios/"];
 module.exports = { playwright, iniciar, RAIZ, PAGINAS, TODAS: PAGINAS.concat(["/404.html"]) };
 if (require.main === module) iniciar(Number(process.argv[2] || 4173)).then(() => console.log("http://127.0.0.1:" + (process.argv[2] || 4173) + "/"));

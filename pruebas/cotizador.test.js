@@ -1,5 +1,5 @@
 // Pruebas del cotizador "Arma tu plan" (modelo: solo contenidos + adicionales; plan completo), con clics reales.
-// El cotizador vive en /planes/ y el calendario en el inicio. Uso: node pruebas/cotizador.test.js
+// El cotizador y el calendario que se toca viven en /planes/. Uso: node pruebas/cotizador.test.js
 const { playwright, iniciar } = require("./apoyo");
 const { chromium } = playwright();
 const PUERTO = 4174, BASE = "http://127.0.0.1:" + PUERTO + "/";
@@ -271,7 +271,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
   const enlaces = await page.locator('a[href*="wa.me"], a[href*="whatsapp"]').evaluateAll((as) => as.map((a) => a.getAttribute("href")));
   ok("Todos los enlaces a WhatsApp usan el 573009867822 (" + enlaces.length + " enlaces)", enlaces.length >= 5 && enlaces.every((h) => h.startsWith("https://wa.me/573009867822?text=")));
   igual("No hay formularios ni campos de texto", await page.locator('form, input[type="text"], input[type="email"], input[type="tel"], textarea, select').count(), 0);
-  igual("Partes de Planes y precios, en orden", (await page.locator("main > section, main > nav").evaluateAll((x) => x.map((e) => e.id))).join(" "), "cabecera pestanas que-cambia version-honesta planes arma-tu-plan solo-o-completo video-ia incluye la-cuenta primeros-30-dias start-content preguntas cierre");
+  igual("Partes de Planes y precios, en orden", (await page.locator("main > section, main > nav").evaluateAll((x) => x.map((e) => e.id))).join(" "), "cabecera pestanas que-cambia version-honesta calendario planes arma-tu-plan solo-o-completo video-ia incluye la-cuenta primeros-30-dias start-content preguntas cierre");
   igual("Tarjetas: solo contenidos", (await page.locator("[data-plan-solo]").allTextContents()).join(" "), "$1.600.000 $2.400.000 $3.000.000");
   igual("Tarjetas: plan completo", (await page.locator("[data-plan-completo]").allTextContents()).join(" "), "$2.500.000 $3.500.000 $4.250.000");
   igual("Start Content: precio desde CJ_PLAN y su mensaje", (await page.locator(".sc-precio").innerText()).replace(/\s+/g, " ").trim() + " · " + decodeURIComponent((await page.locator("#start-content a[data-wa]").getAttribute("href")).split("text=")[1]), "$1.200.000, pago único · Hola, CJ. Quiero empezar con Start Content.");
@@ -340,7 +340,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
   igual("Sin JavaScript: el enlace del plan", decodeURIComponent((await page.locator("#r-wa").getAttribute("href")).replace(WA, "")), "Hola, CJ. Armé este plan en la página: Plan 8 (6 videos y 2 carruseles). Mensual: $1.600.000. Quiero mi diagnóstico de 15 minutos.");
   await sinJs.close();
 
-  // ---------- Calendario del inicio: interactivo ----------
+  // ---------- Calendario que se toca (desde el 3/12/2026 está en /planes/, antes de los tres planes): interactivo ----------
   {
     const cal = async (pg) => ({
       n: await pg.locator("#cal .cal-red button.p").count(),
@@ -352,7 +352,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
     const dia = (k) => "#cal .cal-red button:nth-child(" + (k + 1) + ")";       // k = 0 es el lunes de la semana 1
     const tocar = async (pg, k) => { await centrar(pg, dia(k)); await pg.locator(dia(k)).click(); };
     let pg = await ctx.newPage(); const errs = []; pg.on("pageerror", (e) => errs.push(e.message)); pg.on("console", (m) => { if (m.type() === "error") errs.push(m.text()); });
-    await pg.goto(BASE, { waitUntil: "networkidle" });
+    await pg.goto(BASE + "planes/", { waitUntil: "networkidle" });
     let c = await cal(pg);
     igual("Calendario: arranca con 8 días de publicación y 1 de grabación", c.n + "/" + c.presionados + "/" + c.grabacion + " · " + c.cuenta, "8/8/1 · 8 publicaciones al mes. Solo contenidos: $1.600.000.");
     igual("Calendario: 28 botones reales, con su etiqueta", (await pg.locator("#cal .cal-red button").count()) + " · " + (await pg.locator(dia(1)).getAttribute("aria-label")) + " · " + (await pg.locator(dia(0)).getAttribute("aria-label")) + " · " + (await pg.locator(dia(2)).getAttribute("aria-label")) + "=" + (await pg.locator(dia(2)).getAttribute("aria-pressed")), "28 · Publicación el martes de la semana 1 · Día de grabación: lunes de la semana 1 · Publicación el miércoles de la semana 1=true");
@@ -376,7 +376,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
     await pg.close();
 
     // "Armar este plan": 9 (intermedio) y 12 (atajo)
-    pg = await ctx.newPage(); await pg.goto(BASE, { waitUntil: "networkidle" });
+    pg = await ctx.newPage(); await pg.goto(BASE + "planes/", { waitUntil: "networkidle" });
     igual("Calendario: \"Armar este plan\" es un enlace con la cantidad", await pg.locator("#cal-armar").getAttribute("href"), "/planes/?contenidos=8#arma-tu-plan");
     await tocar(pg, 1); await centrar(pg, "#cal-armar"); await pg.locator("#cal-armar").click(); await pg.waitForURL(/planes/); await pg.waitForTimeout(1500);
     let rr = await leer(pg);
@@ -384,7 +384,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
     igual("Calendario → \"Armar este plan\" lleva a /planes/ con la cantidad en la dirección", pg.url().replace(BASE, "/"), "/planes/?contenidos=9#arma-tu-plan");
     ok("Calendario → \"Armar este plan\" llega al cotizador", await pg.evaluate(() => { const t = document.getElementById("arma-tu-plan").getBoundingClientRect().top; return t > -5 && t < 200; }));
     igual("Calendario → \"Armar este plan\" cuenta como plan configurado", (await pg.evaluate(() => window.dataLayer.filter((e) => e.event === "PlanConfigurado").map((e) => e.value + ":" + e.currency))).join("|"), "1800000:COP");
-    await pg.goto(BASE, { waitUntil: "networkidle" });
+    await pg.goto(BASE + "planes/", { waitUntil: "networkidle" });
     for (const k of [1, 3, 4, 6]) await tocar(pg, k);
     await centrar(pg, "#cal-armar"); await pg.locator("#cal-armar").click(); await pg.waitForURL(/contenidos=12/); await pg.waitForTimeout(1500); rr = await leer(pg);
     igual("Calendario → \"Armar este plan\" con 12: usa el atajo de Plan 12", rr.nombre + " · " + rr.grandeTexto + " · " + (await mezclaActual(pg)) + " · " + (await pg.locator('[data-atajo="p12"]').getAttribute("aria-pressed")), "Plan 12 · $2.400.000 · 8/2/2 · true");
@@ -397,7 +397,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
     await pg.close();
 
     // Teclado: Enter y espacio
-    pg = await ctx.newPage(); await pg.goto(BASE, { waitUntil: "networkidle" });
+    pg = await ctx.newPage(); await pg.goto(BASE + "planes/", { waitUntil: "networkidle" });
     await pg.locator(dia(1)).focus(); await pg.keyboard.press("Enter");
     await pg.keyboard.press("Tab"); await pg.keyboard.press("Tab"); await pg.keyboard.press("Space");        // jueves de la semana 1
     c = await cal(pg);
@@ -412,7 +412,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
     // Tamaño de las casillas en celular
     for (const w of [360, 390]) {
       const cx = await navegador.newContext({ viewport: { width: w, height: 800 }, isMobile: true, hasTouch: true });
-      const q = await cx.newPage(); await q.goto(BASE, { waitUntil: "networkidle" });
+      const q = await cx.newPage(); await q.goto(BASE + "planes/", { waitUntil: "networkidle" });
       await q.locator("#cal .cal-red").evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await q.waitForTimeout(2200);   // ya encendido
       const t = await q.locator("#cal .cal-red button").evaluateAll((bs) => { const r = bs.map((b) => b.getBoundingClientRect()); return Math.min(...r.map((x) => x.width)).toFixed(1) + "×" + Math.min(...r.map((x) => x.height)).toFixed(1); });
       ok("Calendario: cada casilla mide 44 px o más a " + w + " px", t.split("×").every((v) => parseFloat(v) >= 44), t);
@@ -421,7 +421,7 @@ const conIA = async (page, n) => { for (let i = 0; i < n; i++) { await centrar(p
 
     // Sin JavaScript: la imagen del mes, sin nada tocable ni roto
     const sj = await navegador.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
-    pg = await sj.newPage(); await pg.goto(BASE, { waitUntil: "networkidle" });
+    pg = await sj.newPage(); await pg.goto(BASE + "planes/", { waitUntil: "networkidle" });
     igual("Calendario sin JavaScript: la imagen del mes", (await pg.locator("#cal .cal-red").getAttribute("role")) + " · " + (await pg.locator("#cal .cal-red i").count()) + " casillas · " + (await pg.locator("#cal .cal-red i.p").count()) + " publicaciones · " + (await pg.locator("#cal .cal-red i.g").count()) + " grabación · " + (await pg.locator("#cal button").count()) + " botones visibles", "img · 28 casillas · 8 publicaciones · 1 grabación · 0 botones visibles".replace("0 botones visibles", ((await pg.locator("#cal button:visible").count()) === 0 ? (await pg.locator("#cal button").count()) : -1) + " botones visibles"));
     ok("Calendario sin JavaScript: no se ven la pista ni \"Armar este plan\"", !(await pg.locator("#cal-pista").isVisible()) && !(await pg.locator("#cal-armar").isVisible()) && (await pg.locator("#cal .cal-red i.p").first().evaluate((e) => getComputedStyle(e).backgroundColor)) === "rgb(145, 51, 231)");
     await sj.close();

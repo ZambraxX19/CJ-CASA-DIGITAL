@@ -7,8 +7,9 @@ en la rama `main`.
 
 | Dirección | Archivo | Qué tiene |
 |---|---|---|
-| `/` | `index.html` | Primera pantalla con el titular, el video vertical de muestra (mudo, en bucle, con pausa) y los botones → qué cambia en tu marca (hoy → con nosotros) → **Método Un Día** (cinco pasos, el reel "Un día de grabación" y el calendario que se puede tocar) → los cinco atajos "¿Qué buscas?" → lo que nos hace distintos: las tres formas de hacer un video, tres clips verticales con IA y los tres cortos horizontales (`/#videos-ia`) → la garantía y el reel de por qué no dejarlo para después |
-| `/planes/` | `planes/index.html` | Título de logro → qué cambia con cada plan, sin precio (`#que-cambia`) → la versión honesta, el método en una franja y la garantía (`#version-honesta`) → los tres planes con precio (`#planes`) → **Arma tu plan** (el cotizador, `#arma-tu-plan`) → solo contenidos o plan completo (`#solo-o-completo`) → video con IA, con los clips y los tres cortos (`#video-ia`) → qué incluye (`#incluye`) y "Con el plan completo, además": la estrategia en cuatro pasos (`#estrategia`) → la cuenta de hacerlo tú mismo (`#la-cuenta`) → tus primeros 30 días (`#primeros-30-dias`) → Start Content (`#start-content`) → las preguntas (`#preguntas`) |
+| `/` | `index.html` | Primera pantalla con el titular, el video vertical de muestra (arranca solo y mudo, con pausa y botón de sonido) y los botones → qué cambia en tu marca, en tres casos (`#que-cambia`) → **Método Un Día** en corto (cinco pasos de una línea y el reel, `#metodo`) → avance de videos con IA con tres muestras (`/#videos-ia`) → tu cliente ya está en redes, con el reel de por qué ahora (`#por-que-ahora`) → cuatro atajos "¿Qué buscas?" → la garantía en una línea (`#garantia`) |
+| `/planes/` | `planes/index.html` | Título de logro → qué cambia con cada plan, sin precio (`#que-cambia`) → la versión honesta, el método en una franja y la garantía (`#version-honesta`) → el calendario que se puede tocar (`#calendario`) → los tres planes con precio (`#planes`) → **Arma tu plan** (el cotizador, `#arma-tu-plan`) → solo contenidos o plan completo (`#solo-o-completo`) → video con IA, resumido, con tres muestras (`#video-ia`) → qué incluye (`#incluye`) y "Con el plan completo, además": la estrategia en cuatro pasos (`#estrategia`) → la cuenta de hacerlo tú mismo (`#la-cuenta`) → tus primeros 30 días (`#primeros-30-dias`) → Start Content (`#start-content`) → las preguntas (`#preguntas`) |
+| `/contenido-con-ia/` | `contenido-con-ia/index.html` | **Videos con IA** (así se llama en el menú): qué gana tu marca, los tres videos de producto (`#videos`), los tres cortos (`#escenas`), las tres formas de hacer un video (`#formas`) y cómo entra a tu plan, con las cuatro cuentas claras y los botones (`#tu-plan`) |
 | `/como-funciona/` | `como-funciona/index.html` | El reel del método en la cabecera, las frases del cliente, la versión honesta (con "La gente le cree a una persona"), el Método Un Día en cinco pasos (`#proceso`), el ritmo del mes (tú / nosotros) y la garantía (`#garantia`) |
 | `/otros-servicios/` | `otros-servicios/index.html` | IA para tu negocio (página web, automatización, capacitación, portafolio y presentaciones) y Speak |
 | `/portafolios/` | `portafolios/index.html` | Los cinco PDF, cada uno con su línea de logro. Los PDF están en esa misma carpeta y no cambian de dirección |
@@ -25,7 +26,7 @@ escriba `/planes` llega a `/planes/`. Lo otro que trae `vercel.json` es la cach�
 ## Menú, cierre y pie: de dónde se copian
 
 El menú, el bloque de cierre ("El siguiente paso es un mensaje") y el pie están escritos en el HTML de cada página, sin
-JavaScript, y son **idénticos en las seis**. La fuente es `index.html`. Cada bloque va entre dos comentarios:
+JavaScript, y son **idénticos en las siete**. La fuente es `index.html`. Cada bloque va entre dos comentarios:
 
 ```
 <!-- ===== BLOQUE COMPARTIDO · CABECERA · … ===== -->   …   <!-- ===== FIN DEL BLOQUE COMPARTIDO · CABECERA ===== -->
@@ -33,7 +34,7 @@ JavaScript, y son **idénticos en las seis**. La fuente es `index.html`. Cada bl
 <!-- ===== BLOQUE COMPARTIDO · PIE · … ===== -->        …   <!-- ===== FIN DEL BLOQUE COMPARTIDO · PIE ===== -->
 ```
 
-Para cambiar el menú o el pie: se cambia en `index.html`, se copia el bloque entero a las otras cinco páginas y en cada
+Para cambiar el menú o el pie: se cambia en `index.html`, se copia el bloque entero a las otras seis páginas y en cada
 una se deja `aria-current="page"` en el enlace de esa página (una vez en el menú y otra en el pie; en `404.html`, en
 ninguno). `node pruebas/sitio.test.js` avisa si un bloque quedó distinto en alguna página.
 
@@ -44,15 +45,17 @@ La cabecera trae también los íconos (el `<svg class="oculto">`): un ícono nue
 No hay paso de compilación, así que estos bloques están copiados a mano. Si cambia uno, se cambia en todas partes
 (`node pruebas/sitio.test.js` avisa si los pasos o el ritmo del mes dejan de decir lo mismo):
 
-- **Los cinco pasos del Método Un Día:** en el inicio (`#metodo`) y en `/planes/` (`#version-honesta`), con los mismos
-  textos. En `/como-funciona/` (`#proceso`) va la versión larga de cada paso.
+- **Los cinco pasos del Método Un Día:** se llaman igual en las tres páginas. En el inicio (`#metodo`) van en una línea
+  corta; en `/planes/` (`#version-honesta`), con una línea más larga; en `/como-funciona/` (`#proceso`), la versión completa.
 - **El ritmo del mes (tú / nosotros):** en `/planes/` (`#primeros-30-dias`) y en `/como-funciona/` (`#ritmo-del-mes`).
-- **Los tres clips verticales y los tres cortos con IA:** en el inicio (`#videos-ia`) y en `/planes/` (`#video-ia`).
+- **Los tres videos de producto hechos con IA:** en el inicio (`#videos-ia`), en `/planes/` (`#video-ia`) y en
+  `/contenido-con-ia/` (`#videos`). **Los tres cortos** ya solo están en `/contenido-con-ia/` (`#escenas`).
 - **La estrategia** se cuenta igual en cinco sitios de `/planes/`: el paso 1 del método, el bloque `#estrategia`, la primera
   fila de la tabla "quién lo hace", la descripción del adicional en el cotizador y la pregunta "¿Qué es el plan completo?".
 - **El reel "Un día de grabación":** en el inicio (`#metodo`) y en la cabecera de `/como-funciona/`.
+- **Las cuatro cuentas claras de la IA** y el PDF de Scale AI: solo en `/contenido-con-ia/` (`#tu-plan`).
 - **El dato del 47 %** va siempre con su fuente al lado ("EY, Future Consumer Index 2025, Colombia."): inicio, `/planes/`
-  y `/como-funciona/`. Es el único porcentaje del sitio, aparte de "100 % con IA" (el nombre de una forma de hacer un video);
+  y `/como-funciona/` (en el inicio la cifra va sola, grande, con la fuente debajo). Es el único porcentaje del sitio, aparte de "100 % con IA" (el nombre de una forma de hacer un video);
   `node pruebas/cotizador.test.js` falla si aparece otro.
 
 Lo fijo de abajo en celular no es parte de esos bloques: `/planes/` lleva la barra del plan armado (`.plan-barra`) y
@@ -91,7 +94,7 @@ si cambia un precio, hay que volver a sacarlos.
 
 - **"Quiero el plan completo" junto a la tabla de `/planes/`** (`data-completar`): hace lo mismo que el botón del
   cotizador (suma al plan que la persona tenga armado la estrategia, una red y la pauta básica) y baja hasta él.
-- **Del calendario del inicio al cotizador:** "Armar este plan" es un enlace a `/planes/?contenidos=10#arma-tu-plan`.
+- **Del calendario al cotizador** (los dos están en `/planes/`; el calendario estuvo en el inicio hasta el 3/12/2026): "Armar este plan" es un enlace a `/planes/?contenidos=10#arma-tu-plan`.
   El cotizador lee `contenidos` (de 8 a 15) al cargar.
 - **De Speak al cotizador:** "Sumarlo a mi plan" va a `/planes/?speak=pro#arma-tu-plan` (o `speak=promax`).
 - **Referencia de campaña:** si alguien llega con `utm_campaign` o `utm_source`, el valor se guarda mientras dure la
@@ -106,16 +109,16 @@ si cambia un precio, hay que volver a sacarlos.
   cuadro de espera de cada video), `assets/img/portadas/` (la página 1 de cada PDF) y `assets/video/` (los videos, cada
   uno en WebM con AV1 y en MP4 con H.264).
 
-  | Video | Archivos | Formato | Dónde se ve | Etiqueta |
+  | Video | Archivos | Formato | Dónde se ve | Etiqueta y título |
   |---|---|---|---|---|
   | Bucle de la primera pantalla | `cj-hero-bucle-540v-v1` | 9:16, 540 × 960, sin sonido, 18,75 s | Inicio, primera pantalla | Así puede verse tu marca · Hecho con IA |
+  | El mismo, con sonido | `cj-hero-720v-v1` | 9:16, 720 × 1280 | Inicio, primera pantalla, al oprimir "Sonido" | (el mismo cuadro) |
   | Reel "Un día de grabación" | `cj-undia-720v-v1` | 9:16, 720 × 1280 | Inicio, `#metodo`, y cabecera de `/como-funciona/` | Así trabajamos |
-  | Reel de por qué no dejarlo para después | `cj-fomo-720v-v1` | 9:16, 720 × 1280 | Inicio, `#garantia` | Por qué no dejarlo para después |
-  | Clips con IA: selfie, producto y editorial | `cj-ia-<nombre>-720v-v1` | 9:16, 720 × 1280, sin sonido, de 4 a 6 s | Inicio, `#videos-ia`, y `/planes/`, `#video-ia` | 100 % con IA · Gafas de sol · … |
-  | Nieve, acantilado y búnker | `cj-<nombre>-720-v1` | 16:9, 1280 × 720 | Inicio, `#videos-ia`, y `/planes/`, `#video-ia` | 100 % con IA |
+  | Reel de por qué no dejarlo para después | `cj-fomo-720v-v1` | 9:16, 720 × 1280 | Inicio, `#por-que-ahora` | Por qué no dejarlo para después |
+  | Videos de producto con IA: pareja, producto y lago | `cj-ia-<nombre>-720v-v1` | 9:16, 720 × 1280, con sonido, de 5 a 10 s | Inicio, `/planes/` y `/contenido-con-ia/` | 100 % con IA · Una pareja en selfie / El producto, de cerca / Editorial junto al lago |
+  | Nieve, acantilado y búnker | `cj-<nombre>-720-v1` | 16:9, 1280 × 720 | `/contenido-con-ia/`, `#escenas` | 100 % con IA · su título |
 
-  Del hero solo se publica el bucle: su versión con sonido estuvo en la galería del inicio y se quitó (queda en el
-  historial de git, commit `8505da0`). Las carátulas de los verticales son `video-<nombre>-540v-v1.webp` (el `.jpg` queda de respaldo, sin usar) y las de los
+  Las carátulas de los verticales son `video-<nombre>-540v-v1.webp` (el `.jpg` queda de respaldo, sin usar) y las de los
   horizontales, `video-<nombre>-960-v1.webp`.
 - **Cómo se sacan:** con `herramientas/medios.py`, que no se publica (`videos` para los horizontales, `verticales`
   para los 9:16 y el bucle, y `clips` para los clips con IA; los ajustes están en las tablas `VIDEOS`, `VIDEOS_VERTICALES` y `CLIPS_IA`). Recorta a la proporción de cada hueco y exporta
@@ -136,27 +139,28 @@ si cambia un precio, hay que volver a sacarlos.
   texto va encima de una foto. La imagen de la cabecera de `/planes/` solo existe desde 1000 px de ancho.
 - **Videos con sonido** (`video[data-video]`): `preload="none"`: lo único que se descarga al cargar es el cuadro de
   espera. El video se pide cuando la persona oprime reproducir, y al reproducir uno se pausan los demás. Cada uno lleva
-  su etiqueta (`.vid-etq`) sobre el cuadro de espera. Los verticales y los horizontales van en filas separadas; en
-  celular los tres horizontales son una tira que se desliza. Sin JavaScript funcionan con los controles del navegador.
-- **Clips con IA** (`video[data-clip]` dentro de un grupo `[data-clips]`, en `app.js` "Clips con IA"): sin sonido. Se mueven
-  de a uno cuando el grupo lleva un momento a la vista (al terminar uno sigue el siguiente, en ronda); si la persona oprime
-  uno, ese se queda repitiéndose. Un botón pausa o reanuda el grupo, y si la persona los pausa no vuelven a arrancar solos.
-  No arrancan con "menos movimiento" ni con ahorro de datos, ni antes de que cargue la página, y se detienen si empieza a
-  sonar otro video. El archivo de cada clip se pide cuando le toca moverse. No se miden. En celular van en una tira.
-  **De los productos que salen se dice qué son, nunca de quién son:** ni en el texto, ni en `alt`, ni en nombres de archivo,
-  ni en comentarios. Las formas "Grabado contigo" y "Grabado contigo + IA" van sin video hasta que haya una muestra publicable.
+  su ficha (`.vid-etq`) sobre el cuadro de espera y, debajo, **solo su título**: la descripción va oculta, como texto
+  alternativo (`aria-describedby`), y no se anuncian duraciones. Verticales y horizontales van en filas separadas; en
+  celular cada fila es una tira que se desliza. Sin JavaScript funcionan con los controles del navegador.
+- **Videos de producto con IA** (`cj-ia-…`): son videos con sonido como los demás (se tocan para verlos, uno a la vez). Los
+  dos que llevan música se repiten hasta que la persona los pausa (`loop`); el de voces, no.
+  **De los productos que salen se dice qué son, nunca de quién son:** ni en el texto, ni en el texto alternativo, ni en
+  nombres de archivo, ni en comentarios, ni en los metadatos de los archivos.
 - **Video de la primera pantalla** (`#hero-video`, en `app.js` "Video de la primera pantalla"): es el único que se
-  reproduce solo. Va mudo y en bucle, con botón de pausa. Al cargar solo se pide su carátula (va precargada en el
-  `<head>`); el video se pide cuando la página terminó de cargar. No arranca si la persona pidió menos movimiento o
-  ahorro de datos, se detiene al salir de la pantalla y, si la persona lo pausa, no vuelve a arrancar solo. No se mide.
+  reproduce solo. Arranca mudo y en bucle (los navegadores no dejan arrancar con sonido), con botón de pausa. Al cargar
+  solo se pide su carátula (va precargada en el `<head>`); el video se pide cuando la página terminó de cargar. No
+  arranca si la persona pidió menos movimiento o ahorro de datos, se detiene al salir de la pantalla y, si la persona
+  lo pausa, no vuelve a arrancar solo. **Botón "Sonido":** cambia a la versión con sonido (otro archivo, que solo se pide
+  en ese momento; sus direcciones van en `data-sonido-webm` y `data-sonido-mp4`) y la reproduce desde el principio; al
+  terminar, al oprimirlo otra vez, al salir de la pantalla o si empieza a sonar otro video, vuelve al bucle mudo. El
+  bucle no se mide; oírlo con sonido sí (`VideoReproducido`, "hero").
 - **Ojo con el contenido de los reels:** el de "Un día de grabación" termina con "Escríbenos la palabra CJ y te
   contactamos" (se hizo para pauta) y el otro trae cifras con su fuente dentro del video. El de "búnker" está cortado en
   el segundo 22,9, antes de un llamado que solo aplica en TikTok. La primera reproducción de cada uno queda medida como
   `VideoReproducido`.
-- **Calendarios** (el que se toca en el inicio, los mini calendarios de "hoy → con nosotros" y los de las tarjetas de
-  `/planes/`): las publicaciones van repartidas por el mes, no siempre en los mismos días de la semana. Plan 8, L-J /
+- **Calendarios** (el que se toca y los de las tarjetas, todos en `/planes/`): las publicaciones van repartidas por el mes, no siempre en los mismos días de la semana. Plan 8, L-J /
   M-V / Mi-S / L-J; Plan 12, L-Mi-V y M-J-S alternados; Plan 15, un día sí y un día no. Si se agrega un calendario, sigue
-  ese patrón (y `assets/img/og.png`, la imagen para compartir, trae el mismo mes del calendario del inicio).
+  ese patrón (y `assets/img/og.png`, la imagen para compartir, trae el mismo mes del calendario que se toca).
 - En el pie de todas las páginas dice que las imágenes y los videos están hechos con IA.
 
 ## Cambiar el WhatsApp
